@@ -1,4 +1,4 @@
-\documentclass[10pt]{article}
+\documentclass[11pt]{article}
 
 \usepackage[left=3cm, right=3cm, top=4cm, bottom=4cm]{geometry}
 \usepackage{amsmath, amssymb, amsthm}
@@ -80,29 +80,29 @@
         \item for each $A, B \in \mathrm{Ob}(\mathcal{C})$, a class $\mathrm{Mor}(A, B)$ of \textit{morphisms} from $A$ to $B$, and
         \item a composition map $\mathrm{Mor}(B, C) \times \Mor(A, B) \to \Mor(A, C)$ that satisfies the following properties
         \begin{enumerate}
-            \item The morphism classes $\Mor(A, B)$ are pairwise disjoint for distinct ordered pairs $(A,B)$.
-            \item For each $A \in \Ob(\CalC)$, there is an identity morphism $1_A \in \Mor(A,A)$ such that $f\circ 1_A=f$ and $1_A\circ g=g$ whenever these compositions are defined.
-            \item Composition is associative: $(h\circ g)\circ f = h\circ (g\circ f)$ whenever these compositions are defined.
+            \item The morphism classes $\Mor(A,B)$ are pairwise disjoint for distinct ordered pairs $(A,B)$.
+            \item For each $A \in \Ob(\CalC)$ and identity map $1_A \in \Mor(A, A)$, such that $f\circ 1_A = f$, $1_A \circ g = g$ for every $f \in \Mor(A, B)$ and $g \in \Mor(B, A)$.
+            \item Associativity, $(h\circ g)\circ f = h\circ (g\circ f)$.
         \end{enumerate}
     \end{itemize}
 \end{definition}
 
 \begin{definition}
-    An \textit{endomorphism} is a morphism from an object to itself, i.e., $f \in \Mor(A, A)$.
+    An \textit{endomorphism} is a morphism into itself, i.e. $f \in \Mor(A, A)$.
 \end{definition}
 
 \begin{definition}
-    An \textit{isomorphism} is a morphism $f \in \Mor(A, B)$ for which there exists a morphism $g \in \Mor(B, A)$ such that $f\circ g = 1_B$ and $g\circ f = 1_A$.
+    An \textit{isomorphism} is a morphism $f \in \Mor(A, B)$ for which exists a morphism $g \in \Mor(B, A)$ such that $f\circ g = 1_B$ and $g\circ f = 1_A$.
 \end{definition}
 
 \begin{definition}
-    An \textit{automorphism} is a morphism that is both an endomorphism and an isomorphism. Notice that $\Aut(A)$, the set of all automorphisms of $A$, forms a group.
+    An \textit{automorphism} is a morphism that is both an endomorphism and an isomorphism. Notice that $\Aut(A)$, the set of all automorphisms of $A$, form a group.
 \end{definition}
 
-Familiar mathematical objects form categories. For example, we may consider the category whose objects are sets and whose morphisms are maps between sets. We may also construct categories whose objects are groups, abelian groups, or rings, with the corresponding homomorphisms as morphisms. We now turn to a category that may be less familiar.
+We find that familiar mathematical objects form categories. For example, we may think of the category whose objects are all the sets, and morphisms are mappings from sets. We may also construct categories whose objects are the set of all groups, abelian groups, or rings, where morphisms are the corresponding homomorphisms. Now we move our focus to a category we are not that familiar with.
 
 \begin{definition}
-    For a group $G$, a category $\CalC$, and an object $A \in \CalC$, a \textit{representation} of $G$ on $A$ is a group homomorphism $\rho: G \to \Aut(A)$. Consider the category $\CalD$ of representations of $G$ on objects of $\CalC$, whose objects and morphisms are defined below.
+    For a group $G$, a category $\CalC$ and an object $A \in \CalC$, a \textit{representation} of $G$ on $A$ is a group homomorphism $\rho: G \to \Aut(A)$. Consider the category $\CalD$ of all representations of $G$ on an object of $\CalC$, whose objects and morphisms are defined as below.
     \begin{itemize}
         \item $\Ob(\CalD) = \{\rho: G \to \Aut(A) \,|\, A \in \CalC\}$
         \item For representations $\rho$ on $A$ and $\rho'$ on $A'$, define $\Mor(\rho,\rho')$ to consist of morphisms $h\in\Mor(A,A')$ such that the following diagram commutes for every $x\in G$. In other words, $h$ intertwines the two representations.
@@ -117,7 +117,7 @@ Familiar mathematical objects form categories. For example, we may consider the 
     \end{itemize}
 \end{definition}
 
-We now revisit products and coproducts in general categories. First, we define universal objects.
+Now we revisit the concept of products and coproducts in general categories. But prior to that we define universal objects.
 \begin{definition}
     An object $P$ in a category $\CalC$ is \textit{universally attracting} or a \textit{final object} if there exists a unique morphism into $P$ from each object in $\CalC$.
 \end{definition}
@@ -129,11 +129,11 @@ We now revisit products and coproducts in general categories. First, we define u
     Universal objects are unique up to isomorphism.
 \end{proposition}
 \begin{proof}
-    Suppose $P$ and $P'$ are universally attracting objects in $\CalC$. There are morphisms $f:P\to P'$ and $g:P'\to P$. By uniqueness of morphisms into each final object, $f\circ g=1_{P'}$ and $g\circ f=1_P$. Thus $P$ and $P'$ are isomorphic. The proof for universally repelling objects is similar.
+    Suppose $P, P'$ are universally attracting objects in $\CalC$. There exist morphisms $f: P \to P'$ and $g: P' \to P$. $f\circ g = P' \to P'$ and $g \circ f = P \to P$ and they are identity maps $1_{P'}$ and $1_P$ due of uniqueness. Thus $P$ and $P'$ are isomorphic. Uniqueness of universally repelling objects are shown in a similar way.
 \end{proof}
 
 \begin{definition}
-    Let $\CalC$ be a category, and let $A_i \in \CalC$ for $i \in I$. The \textit{product} of the $A_i$, denoted by $\prod_{i\in I} A_i$, is an object in $\CalC$ together with morphisms $\pi_i: \prod A_i \to A_i$ satisfying the following property. For every object $P \in \CalC$ and morphisms $f_i: P \to A_i$, there is a unique morphism $f: P \to \prod A_i$ satisfying $\pi_i \circ f = f_i$ for every $i \in I$; that is, the following diagram commutes.
+    Let $\CalC$ be a category, and objects $A_i \in \CalC$ for $i \in I$. The \textit{product} of $A_i$, denoted by $\prod_{i\in I} A_i$ is an object in $\CalC$ together with morphisms $\pi_i: \prod A_i \to A_i$ that satisfy the following property. For every object $P \in \CalC$ and morphisms $f_i: P \to A_i$, there exist a unique morphism $f: P \to \prod A_i$ that satisfies $\pi_i \circ f = f_i$ for every $i \in I$, i.e., the following diagram is commutative.
     \begin{center}
         \begin{tikzcd}
             & P \arrow[d, "!\exists f"] \arrow[ddl, bend right, "f_i"] \arrow [ddr, bend left, "f_j"]\\
@@ -146,7 +146,7 @@ We now revisit products and coproducts in general categories. First, we define u
 The coproduct is defined in the dual way.
 
 \begin{definition}
-    The \textit{coproduct} of the $A_i$, denoted by $\coprod_{i\in I} A_i$, is an object in $\CalC$ together with morphisms $\iota_i: A_i \to \coprod A_i$ satisfying the following property. For every object $P \in \CalC$ and morphisms $f_i: A_i \to P$, there is a unique morphism $f: \coprod A_i \to P$ satisfying $f \circ \iota_i = f_i$ for every $i \in I$; that is, the following diagram commutes.
+    The \textit{coproduct} of $A_i$, denoted by $\coprod_{i\in I} A_i$ is an object in $\CalC$ together with morphisms $\iota_i: A_i \to \coprod A_i$ that satisfy the following property. For every object $P \in \CalC$ and morphisms $f_i: A_i \to P$, there exist a unique morphism $f: \coprod A_i \to P$ that satisfies $f \circ \iota_i = f_i$ for every $i \in I$, i.e., the following diagram is commutative.
     \begin{center}
         \begin{tikzcd}
             & P \\
@@ -156,9 +156,9 @@ The coproduct is defined in the dual way.
     \end{center}
 \end{definition}
 
-Products and coproducts may be formulated as universal objects in special categories. Define a category $\CalD$ whose objects are objects of $\CalC$ paired with collections of morphisms into the $A_i$. For objects $P,Q\in\CalD$ with structure morphisms $f_i:P\to A_i$ and $g_i:Q\to A_i$, let $\Mor(P,Q)$ consist of morphisms $h:P\to Q$ such that $g_i\circ h=f_i$ for every $i\in I$. The product is the final object in this category and is therefore unique up to isomorphism. Similarly, the coproduct is the initial object in a category constructed dually.
+Products and coproducts may be formulated as universal objects in special categories. We define a category $\CalD$ whose objects are objects of $\CalC$ paired with a collection of morphisms into $A_i$ for all $i\in I$. For $P, Q \in \CalD$ with morphisms $f_i: P \to A_i$, $g_i: Q \to A_i$, let $Mor(P, Q)$ consist of morphisms $h: P \to Q$ which makes $g_i \circ h = f_i$ for every $i\in I$. The products is the universally attracting object in this category and hence are unique up to isomorphism. Similarly, coproducts are universally repelling objects in a similarly constructed category.
 
-We now define \textit{functors}, which map one category to another. There are two types: \textit{covariant} and \textit{contravariant} functors.
+Now we define \textit{functors}, which are maps between categories. There are two types of functors, namely \textit{covariant} functors and \textit{contravariant} functors. 
 \begin{definition}
     For categories $\CalC$ and $\CalD$, a \textit{covariant functor} $\CalF: \CalC \to \CalD$ assigns an object $\CalF(A)\in\Ob(\CalD)$ to every object $A\in\Ob(\CalC)$ and a morphism $\CalF(f):\CalF(A)\to\CalF(B)$ to every morphism $f:A\to B$. These assignments preserve identities and composition: $\CalF(1_A)=1_{\CalF(A)}$ and $\CalF(g\circ f)=\CalF(g)\circ\CalF(f)$ whenever defined.
 \end{definition}
@@ -166,7 +166,7 @@ We now define \textit{functors}, which map one category to another. There are tw
     A \textit{contravariant functor} $\CalF: \CalC\to\CalD$ assigns an object $\CalF(A)\in\Ob(\CalD)$ to every object $A\in\Ob(\CalC)$ and a morphism $\CalF(f):\CalF(B)\to\CalF(A)$ to every morphism $f:A\to B$. It preserves identities and reverses composition: $\CalF(1_A)=1_{\CalF(A)}$ and $\CalF(g\circ f)=\CalF(f)\circ\CalF(g)$ whenever defined.
 \end{definition}
 
-An example of a functor is the \textit{forgetful functor}, which maps the category of groups to the category of sets by forgetting each group's operations. Forgetful functors may also be defined from categories other than groups, such as the functor from rings to sets. Another example is the functor from $\Set$ to $\Ab$ given by $S \mapsto F_{ab}(S)$.
+One example of a trivial functor is the \textit{forgetful functor}, a functor that maps the category of groups into the category of sets by simply `forgetting' the information of the operations of each group. Forgetful functors may also be defined from categories other that groups, such as rings into sets. Another example is the functor that maps $\Set$ into $\Ab$, by $S \mapsto F_{ab}(S)$.
 
 An important functor is the \textit{Hom functor}.
 
@@ -174,41 +174,41 @@ An important functor is the \textit{Hom functor}.
     Consider a locally small category $\CalC$, so that each $\Mor_\CalC(A,B)$ is a set. Fix $A\in\CalC$ and define $M_A:\CalC\to\Set$ by $M_A(X)=\Mor(A,X)$. For a morphism $f:X\to X'$, define $M_A(f):M_A(X)\to M_A(X')$ by $\phi\mapsto f\circ\phi$. This covariant functor is denoted $\Hom(A,-)$. Similarly, one may define the contravariant functor $\Hom(-,B)$.
 \end{definition}
 
-When $f$ induces a morphism covariantly, such as $M_A(f)$, that morphism is sometimes denoted by $f_*$ when the construction is clear. The notation $f^*$ is used similarly for morphisms induced contravariantly. Having defined morphisms between objects and functors between categories, we now consider relations between functors, called \textit{natural transformations}.
+Note that when $f$ covariantly induces another morphism, such as $M_A(f)$, it is sometimes denoted $f_*$ if the construction is obvious. $f^*$ denotes similarly the contravariantly induced morphism. Having defined mappings between objects as morphisms and mappings between categories as functors, we now consider relations between functors which we will call \textit{natural transformations}.
 
 \subsection{Natural Transformations, Yoneda, and Adjunctions}
 
 \begin{definition}
-    Consider categories $\CalC$ and $\CalD$ and functors $L,M:\CalC\to\CalD$. A family of morphisms $(H_X:L(X)\to M(X))_X$, denoted by $H$, is a \textit{natural transformation} if
+    Consider categories $\CalC$ and $\CalD$ and the functors $L, M: \CalC \to \CalD$. The family of maps $(H_X: L(X) \to M(X))_X$, denoted by $H$, is a \textit{natural transformation} given that 
     \begin{center}
         \begin{tikzcd}
             L(X) \arrow[r, "H_X"] \arrow[d, "L(f)"] & M(X) \arrow[d, "M(f)"]\\
             L(Y) \arrow[r, "H_Y"] & M(Y)
         \end{tikzcd}
     \end{center}
-    commutes for all objects $X,Y\in\CalC$ and morphisms $f:X\to Y$.
+    is commutative for all $X, Y \in \CalC$ and $f: X \to Y$.
 \end{definition}
 
-A classic example of a natural transformation is the map from a vector space to its double dual. Consider the functors $L,M:\Vect\to\Vect$ given by $L(V)=V$ and $M(V)=V^{**}$. For each $V\in\Vect$, define the evaluation map $H_V:v\mapsto(\phi\mapsto\phi(v))$.
+A classic example of natural transformations is that of the double dual. Consider functors $L, M: \Vect \to \Vect$ given by $L: V \mapsto V$ and $M: V \mapsto V^{**}$. The two functors are related via a natural transformation. Given $V \in \Vect$, consider the evaluation map $H_V: v \mapsto (\phi \mapsto \phi(v))$.
 \begin{center}
     \begin{tikzcd}
         V \arrow[r, "H_V"] \arrow[d, "f"] & V^{**} \arrow[d, "f^{**}"]\\
         W \arrow[r, "H_W"] & W^{**}
     \end{tikzcd}
 \end{center}
-The diagram above commutes, so $H$ is a natural transformation. Natural transformations give rise to another category whose objects are functors between two fixed categories and whose morphisms are natural transformations.
+The diagram above is commutative, and thus $H$ is a natural transformation. The notion of natural transformations give rise to another category, whose objects are functors between two fixed categories and morphisms are natural transformations between them.
 
 \begin{definition}
-    A covariant functor $\CalF:\CalC\to\Set$ is \textit{representable} if there is an object $X\in\CalC$ such that $\Hom(X,-)\cong\CalF$. A contravariant functor is representable if it is naturally isomorphic to $\Hom(-,X)$ for some $X\in\CalC$.
+    A covariant functor $\CalF: \CalC \to \Set$ is \textit{representable} if there exists an object $X \in \CalC$ such that $\Hom(X, -) \cong \CalF$ ($\Hom(-, X) \cong \CalF$ if $\CalF$ is contravariant). 
 \end{definition}
 
-For example, consider the functors $L,M:\Grp\to\Set$ given by $L(G)=\Hom(\mathbb{Z},G)$ and by taking $M$ to be the forgetful functor. The maps $H_G:\phi\mapsto\phi(1)$ define a natural isomorphism, so $M$ is representable.
+For example, consider the functors $L, M: \Grp \to \Set$ given by $L: G \mapsto \Hom(\mathbb{Z}, G)$ and $M$ the forgetful functor. Define the natural transformation $H_G: \phi \mapsto \phi(1)$, then $H$ is a natural isomorphism, hence $M$ is representable.
 
 \begin{lemma}[Yoneda Lemma]
-    Let $\CalC$ be a locally small category. For any functor $\CalF:\CalC\to\Set$ and $A\in\CalC$, there is a bijection $\Nat(\Hom(A,-),\CalF)\cong\CalF(A)$ given by evaluation at $\id_A$. This bijection is natural in both $A$ and $\CalF$.
+    Let $\CalC$ be a locally small category. For any functor $\CalF: \CalC \to \Set$ and $A \in \CalC$, $\Nat(\Hom(A, -), \CalF) \cong \CalF(A)$ given by $\ev_{\id}$. Moreover, naturality holds on $\CalC$ and $A$.
 \end{lemma}
 \begin{proof}
-    First, define a map $\Nat(\Hom(A,-),\CalF)\to\CalF(A)$ by $\alpha\mapsto\alpha_A(\id_A)$. Given $x\in\CalF(A)$, we seek a unique natural transformation $\Psi:\Hom(A,-)\to\CalF$ such that $\Psi_A(\id_A)=x$. For $f\in\Hom(A,B)$, naturality forces $\Psi_B(f)=\CalF(f)(x)$, as shown below.
+    First we prove there exists a bijection $\Nat(\Hom(A, -), \CalF) \cong \CalF(A)$ such that $\alpha \mapsto \alpha_A(\id_A)$. To construct the inverse, our goal is to find a unique natural transformation $\Psi: \Hom(A, -) \to \CalF$ such that $\Psi_A(id_A) = x$ when given $x \in \CalF(A)$. Thus we consult the commutative diagram below for $f \in \Hom(A, B)$.
     \begin{center}
         \begin{tikzcd}
             id_A \arrow[rrr, maps to] \arrow[ddd, maps to] &[-2em] & &[-2em] x \arrow[ddd, maps to] \\[-2em]
@@ -217,7 +217,7 @@ For example, consider the functors $L,M:\Grp\to\Set$ given by $L(G)=\Hom(\mathbb
             f \arrow[rrr, maps to] & & & \Psi_B(f)=\CalF(f)(x)
         \end{tikzcd}
     \end{center}
-    Thus each component $\Psi_B$ is determined by $x$. It remains to verify that $\Psi^x$ is a natural transformation. Let $f\in\Hom(B,C)$ and $g\in\Hom(A,B)$. The following diagram commutes.
+    $\Psi_B$ is fully determined up to the choice of $x$. Now it is left to confirm that the $\Psi^x$ is indeed a natural transformation. Consider $f \in \Hom(B, C)$ and $g \in \Hom(A, B)$. Then it is not difficult to confirm that the following diagram is commutative.
     \begin{center}
         \begin{tikzcd}
             g \arrow[rrr, maps to] \arrow[ddd, maps to] &[-2em] & &[-2em] \CalF(g)(x) \arrow[ddd, maps to] \\[-2em]
@@ -226,7 +226,7 @@ For example, consider the functors $L,M:\Grp\to\Set$ given by $L(G)=\Hom(\mathbb
             f\circ g \arrow[rrr, maps to] & & & \CalF(f\circ g)(x)
         \end{tikzcd}
     \end{center}
-    We now show that the bijection is natural in $A$ and $\CalF$. For any morphism $f:A\to B$,
+    Now we show that the mapping $\ev_{\id}$ is natural on $A$ and $\CalF$. First, we show naturality on $A$. For any morphism $f: A \to B$,
     \begin{center}
         \begin{tikzcd}
             \Psi \arrow[rrr, maps to] \arrow[ddd, maps to] &[-2em] & &[-2em] \Psi_A(\id_A) \arrow[ddd, maps to] \\[-2em]
@@ -235,7 +235,7 @@ For example, consider the functors $L,M:\Grp\to\Set$ given by $L(G)=\Hom(\mathbb
             \Psi\circ f^* \arrow[rrr, maps to] & & & \CalF(f)(\Psi_A(\id_A))=\Psi_B(f)
         \end{tikzcd}
     \end{center}
-    The diagram commutes. The lower-right equality follows from the definition of $\Psi$. Next, for any natural transformation $\alpha:\CalF\Rightarrow\CalG$,
+    is commutative. Notice that the below-right equality holds due to how $\Psi$ is defined. Now for any natural transformation $\alpha: \CalF \Rightarrow \CalG$
     \begin{center}
         \begin{tikzcd}
             \Psi \arrow[rrr, maps to] \arrow[ddd, maps to] &[-2em] & &[-2em] \Psi_A(\id_A) \arrow[ddd, maps to] \\[-2em]
@@ -244,85 +244,85 @@ For example, consider the functors $L,M:\Grp\to\Set$ given by $L(G)=\Hom(\mathbb
             \alpha\circ\Psi \arrow[rrr, maps to] & & & \alpha_A(\Psi_A(\id_A))
         \end{tikzcd}
     \end{center}
-    the diagram commutes, proving naturality in $A$ and $\CalF$.
+    is commutative and hence naturality holds on $A$ and $\CalF$.
 \end{proof}
 
 \begin{definition}
     For categories $\CalC$ and $\CalD$, functors $\CalF:\CalC\to\CalD$ and $\CalG:\CalD\to\CalC$ form an \textit{adjoint pair} if there are bijections $\Phi_{c,d}:\Mor_\CalD(\CalF c,d)\cong\Mor_\CalC(c,\CalG d)$ for every $c\in\CalC$ and $d\in\CalD$, natural in both variables. In this situation, $\CalF$ is called the \textit{left adjoint} of $\CalG$, and $\CalG$ the \textit{right adjoint} of $\CalF$.
 \end{definition}
-For example, let $\CalF:\Set\to\Grp$ be the free abelian group functor $S\mapsto F_{ab}(S)$ and let $\CalG:\Grp\to\Set$ be the forgetful functor. Then $(\CalF,\CalG)$ is an adjoint pair, with natural bijections $\Mor_\Grp(F_{ab}(S),G)\cong\Mor_\Set(S,\CalG(G))$.
+For example, consider $\CalF: \Set \to \Grp$ the free abelian group functor $S \mapsto F_{ab}(S)$ and $\CalG: \Grp \to \Set$ the forgetful functor. Then $(\CalF, \CalG)$ is an adjoint pair, where the isomorphism $\Phi_{c, d}: \Mor_\Grp(F_{ab}(c), d) \cong \Mor_\Set (c, \CalG(d))$ holds trivially.
 
-Limits and colimits extend the notions of products and coproducts.
+Limits and colimits are concepts that extend the notion of products and coproducts. 
 
 \begin{definition}
-    We call $\CalJ$ an \textit{index category} when we regard its objects as indices and its morphisms as arrows between indices. Consider a functor $\CalD:\CalJ\to\CalC$, called a \textit{diagram} in $\CalC$. A \textit{cone over $\CalD$ (with vertex $X\in\CalC$)} is a family of morphisms $\phi_j:X\to\CalD(j)$, one for each object $j$ of $\CalJ$, such that for every arrow $\alpha:j\to k$ in $\CalJ$, $\CalD(\alpha)\circ\phi_j=\phi_k$; that is, the following diagram commutes.
+    We call $\CalJ$ an \textit{index category} when we regard its objects as indices and morphisms as arrows between indices. Consider a functor $\CalD: \CalJ \to \CalC$, called a \textit{diagram} in $\CalC$. A \textit{cone over $\CalD$ (with vertex $X \in \CalC$)} is defined as a family of morphisms $\phi_j: X \to \CalD(j)$ for each $j \in \CalJ$, such that for every arrow $\alpha: j \to k$ in $\CalJ$, $D(\alpha)\circ \phi_j = \phi_k$, i.e., the following diagram commutes.
     \begin{center}
         \begin{tikzcd}
             & X \arrow[ld, "\phi_j"]  \arrow[rd, "\phi_k"]& \\
             D(j) \arrow[rr, "D(\alpha)"] && D(k)
         \end{tikzcd}
     \end{center}
-    We may form a category of cones in which a morphism from a cone with vertex $X$ to one with vertex $Y$ is a morphism $h:X\to Y$ commuting with all cone maps. The \textit{limit} of $\CalD$ is the terminal object in this category of cones. \textit{Cocones} and \textit{colimits} are defined dually, with the directions of the arrows reversed and terminal replaced by initial; we omit the formal definition. Limits and colimits are sometimes denoted by $\varprojlim$ and $\varinjlim$.
+    Naturally, we may think of the category of cones whose morphisms are defined in a trivial manner. The \textit{limit} of $\CalD$ is the terminal object in this category of cones. \textit{Cocones} and \textit{colimits} are defined in a similar way with the direction of arrows reversed and the word terminal replaced with initial; we omit its formal definition. Limits and colimits are sometimes denoted by $\varprojlim$ and $\varinjlim$.
 \end{definition}
 
 Products and coproducts are special instances of limits and colimits that arise when the index category is discrete.
 
 \section{Modules}
 \subsection{Module Homomorphisms, Exact Sequences, and Direct Sums}
-Following Serge Lang's convention, we restrict our attention to rings with identity and ring homomorphisms that preserve identity.
+We follow the convention Serge Lang's textbook and restrict our attention to rings with the identity element and ring homomorphisms that preserve the identity element.
 
 \begin{definition}
-    For a ring $A$, a \textit{(left) module} $M$ over $A$ is an abelian group with an operation $\cdot:A\times M\to M$ such that $(a+b)x=ax+bx$, $a(x+y)=ax+ay$, $(ab)x=a(bx)$, and $1_Ax=x$ for all $a,b\in A$ and $x,y\in M$.
+    For a ring $A$, a \textit{(left) module} $M$ over $A$ is an abelian group with operation $\cdot: A\times M \to M$ such that $(a+b)x=ax+bx, a(x+y)=ax+ay, (ab)x=a(bx)$ for every $a, b \in A$ and $x, y \in M$.
 \end{definition}
 
-When $A$ is a field, an $A$-module is a vector space, with $\cdot$ as scalar multiplication. Every abelian group is a $\bbZ$-module with $n\cdot a=na$. For any ring $A$, every left ideal of $A$ is an $A$-module.
+When $A$ is a field, an $A$-module is a vector space with $\cdot$ as the scalar multiplication. Every commutative group is a $\bbZ$-module with $n\cdot a=na$. For any ring $A$, every left ideal of $A$ is a module over $A$.
 
 \begin{definition}
-    A \textit{submodule} $N$ of $M$ is a subgroup $N\subset M$ that is closed under the action of $A$. The quotient group $M/N$, with action $a(m+N)=am+N$, is a well-defined module called the \textit{quotient module}.
-\end{definition}
-
-\begin{definition}
-    When $A$ is an integral domain, the subset $M_{\tor}$ of $M$ defined by $M_{\tor}=\{m\in M\mid am=0\text{ for some }0\neq a\in A\}$ is a submodule called the \textit{torsion submodule}. Verification is straightforward.
+    A \textit{submodule} $N$ of $M$ is a subgroup $N \subset M$ when $N$ itself is an $A$-module via the action inherited from $M$. The quotient group $M/N$ with action $a(n+N) = an+N$ is a well defined module and is called the \textit{quotient module}.
 \end{definition}
 
 \begin{definition}
-    Let $M,N$ be $A$-modules. A function $f:M\to N$ is a \textit{module homomorphism} if $f(am)=af(m)$ and $f(m+m')=f(m)+f(m')$ for every $a\in A$ and $m,m'\in M$. Its \textit{kernel} $\Ker f=\{m\in M\mid f(m)=0\}$ is a submodule of $M$, and its \textit{cokernel} is $N/\Im f$.
+    When ring $A$ is an integral domain, the subset $M_{\tor}$ of $M$ defined by $M_{\tor} = \{m \in M \,|\, am=0 \textrm{ for some } 0\neq a \in A\}$ is a submodule and is called the \textit{torsion submodule}. Verification is trivial.
 \end{definition}
 
 \begin{definition}
-    For $A$-modules $X$ and $X'$, the set $\Hom_A(X,X')$ of morphisms in the category of $A$-modules is an abelian group under the operation $(f+g)(m)=f(m)+g(m)$.
+    Let $M, N$ be $A$-modules. A function $f: M \to N$ is a \textit{module homomorphism} when it satisfies $f(am)=af(m)$ and $f(m+m')=f(m)+f(m')$ for every $a \in A$ and $m,m' \in M$. The \textit{kernel} $\Ker f = \{m \in M \,|\, f(m)=0\}$ is defined and is a submodule of $M$. The \textit{cokernel} is defined as $N / \Im f$.
 \end{definition}
 
-If $A$ is commutative, then $\Hom_A(X,X')$ is itself an $A$-module with action $(af)(x)=a f(x)$. Commutativity ensures this action preserves $A$-linearity: $(af)(bx)=a f(bx)=ab f(x)=ba f(x)=b(af)(x)$.
+\begin{definition}
+    For $A$-modules $X$ and $X'$, $\Hom_A(X, X')$, the collection morphisms in the category of $A$-modules, is an abelian group with operation $(f+g)(m)=f(m)+g(m)$.
+\end{definition}
+
+If $A$ is a commutative ring, note that $\Hom_A(X, X')$ itself is an $A$-module with action $(af)(m) = af(m)$. Commutativity is required because $(ab)f(x)=f(abx)=f(bax)$ and $ab \neq ba$ does not hold generally.
 
 The Hom functor can be seen as mapping $\Hom_A(X, -): \Mod_A \to \Ab$.
 
 \begin{definition}
-    An \textit{exact sequence} is a sequence of objects (modules in this context) and morphisms such that the image of each morphism equals the kernel of the next. In other words, $\Im f=\Ker g$ at each object in the sequence below.
+    An \textit{exact sequence} is a sequence of objects (modules in this context) and morphisms between them such that the image of one morphism equals the kernel of the next. In other words, $\Im f = \Ker g$ in the below diagram for each object in the sequence.
     \begin{align*}
         \cdots \rightarrow X' \xrightarrow{f} X \xrightarrow{g} X'' \rightarrow \cdots
     \end{align*}
 \end{definition}
 
 \begin{definition}
-    A \textit{short exact sequence} is a sequence of the following form.
+    A \textit{short exact sequence} is sequence of the form of below.
     \begin{align*}
         0 \rightarrow X' \xrightarrow{f} X \xrightarrow{g} X'' \rightarrow 0
     \end{align*}
-    It follows from exactness that this sequence is exact if and only if $f$ is injective, $g$ is surjective, and $\Im f=\Ker g$.
+    It is implied from exactness that short exactness holds if and only if $f$ is injective, $g$ is surjective and $\Im f = \Ker g$.
 \end{definition}
 
 \begin{proposition}
-    A sequence $X' \xrightarrow{f} X \xrightarrow{g} X'' \to 0$ is exact if and only if, for every $A$-module $Y$, the sequence $0\to\Hom_A(X'',Y)\xrightarrow{g^*}\Hom_A(X,Y)\xrightarrow{f^*}\Hom_A(X',Y)$ is exact.
+    A sequence $X' \xrightarrow{f} X \xrightarrow{g} X'' \rightarrow 0$ is exact if and only if for every $A$-module $Y$, $0 \rightarrow \Hom(X'', Y) \xrightarrow{g^*} \Hom(X,Y) \xrightarrow{f^*} \Hom(X', Y)$ is exact.
 \end{proposition}
 
-\begin{proof}[Sketch of proof] The key steps are listed below.
+\begin{proof}[Sketch of Proof] The list of things to verify and their key ideas are presented below.
     \\
     $\Rightarrow$) 
     \begin{itemize}
         \item $\Ker g^* = 0$: Surjectivity of $g$.
         \item $\Im g^* \subset \Ker f^*$: $f^*(g^*(\phi))=\phi\circ(g\circ f) = 0$.
-        \item $\Ker f^* \subset \Im g^*$: For $\phi\in\Ker f^*$, we have $\Im f\subset\Ker\phi$. Since $\Ker g=\Im f$, the induced map $X''\cong X/\Ker g\to Y$ is well-defined and gives the desired preimage.
+        \item $\Ker f^* \subset \Im g^*$: For $\phi \in \Ker f^*$, we have $\Im f\subset\Ker\phi$. Since $\Ker g=\Im f$, the induced map $X''\cong X/\Ker g\to Y$ is well-defined and gives the desired preimage.
     \end{itemize}
     $\Leftarrow$)
     \begin{itemize}
@@ -333,46 +333,46 @@ The Hom functor can be seen as mapping $\Hom_A(X, -): \Mod_A \to \Ab$.
 \end{proof}
 
 \begin{definition}
-    A functor $\CalF$ is called \textit{exact} if it preserves short exact sequences. It is \textit{left exact} if the induced sequence remains exact after omitting the rightmost $\to 0$. \textit{Right exact} functors are defined similarly.
+    If a functor $\CalF$ preserves short exact sequences then $\CalF$ is called an \textit{exact functor}. If a similar exactness holds but with omitting the rightmost $\rightarrow 0$, $\CalF$ is \textit{left exact}. \textit{Right exact} functors are defined similarly. 
 \end{definition}
 
 \begin{definition}
-    Direct products and sums of modules are defined as for abelian groups. Given $A$-modules $\{M_i\}_{i\in I}$,
+    Direct products and sums of modules are defined very similarly to those of abelian groups. Given $A$-modules $\{M_i\}_{i \in I}$, 
     \begin{align*}
         \prod M_i &= \{(a_i)_{i\in I} \,|\, a_i \in M_i\}\\
-        \bigoplus M_i &= \{(a_i)_{i\in I} \,|\, a_i \in M_i \text{ and }a_i=0\text{ for all but finitely many }i\}
+        \bigoplus M_i &= \{(a_i)_{i\in I} \,|\, a_i \in M_i \text{ and } a_i=0\text{ for all but finitely many }i\}
     \end{align*}
-    The direct product and direct sum are, respectively, a product and a coproduct in the category of modules. The proof is elementary and is omitted.
+    The direct product and direct sum is a product and coproduct in the category of modules. The proof is so elementary we omit it.
 \end{definition}
 
 \begin{proposition}
-    For $A$-modules $M_i$, the following isomorphisms of abelian groups hold.
+    For $A$-modules $M_i$, the following abelian group isomorphisms hold.
     \begin{align*}
         \Hom(\bigoplus M_i, N) \cong \prod \Hom(M_i, N)\\
         \Hom(N, \prod M_i) \cong \prod \Hom(N, M_i)
     \end{align*}
 \end{proposition}
 \begin{proof}
-    For the first isomorphism, the coproduct property gives the map $\{f_i\}\mapsto f$, where $f\circ\iota_i=f_i$; its inverse sends $f$ to the family $(f\circ\iota_i)_i$. The second isomorphism is constructed similarly, using the projections from the product.
+    For the first isomorphism, the map is given by $\{f_i\} \mapsto f$ by the coproduct's property and its inverse $f \mapsto (f\circ\iota_i)_i$. The second map is constructed very similarly.
 \end{proof}
 
 \begin{proposition}
-    Let $M$ be an $A$-module, and let $\phi_1,\ldots,\phi_n:M\to M$ be endomorphisms. If $\sum_i\phi_i=\id$ and $\phi_i\circ\phi_j=0$ for $i\neq j$, then $\phi_i^2=\phi_i$ for every $i$, and $M\cong\bigoplus_i M_i$, where $M_i=\phi_i(M)$.
+    Consider an $A$-module $M$ and a finite collection of endomorphisms $\phi_i: M \to M$ for $i = 1, 2, \cdots, n$. If $\sum \phi_i=\id$ and $\phi_i \circ \phi_j = 0$ for $i \neq j$, then $\phi_i^2 = \phi_i$ for every $i$ and $M \cong \bigoplus M_i$ where $M_i = \phi_i(M)$.
 \end{proposition}
 \begin{proof}
-    For each $i$, $\phi_i=\phi_i\circ\id=\phi_i\circ\sum_j\phi_j=\phi_i^2$. Define $\phi:M\to\bigoplus_iM_i$ by $x\mapsto(\phi_i(x))$ and $\psi:\bigoplus_iM_i\to M$ by $(x_i)\mapsto\sum_i x_i$. These maps are inverse to each other, giving the stated isomorphism.
+    $\phi_i = \phi_i \circ \id = \phi_i \circ \sum \phi_j = \phi_i^2$. If we define $\phi: x \mapsto (\phi_i(x))$ and $\psi: (x_i) \mapsto \sum x_i$, the two maps are the inverse of each other and thus the isomorphism holds.
 \end{proof}
 
-Given embeddings $\lambda_i:M_i\hookrightarrow M$, they induce a map $\sum_i\lambda_i:\bigoplus_i M_i\to M$. If this map is an isomorphism, we write $M=\bigoplus_i M_i$. In particular, if submodules $N,N'\subset M$ satisfy $N+N'=M$ and $N\cap N'=0$, we write $M=N\oplus N'$.
+Note that when we have embeddings $\lambda_i: M_i \hookrightarrow M$, the map $\sum\lambda_i = \bigoplus M_i \to M$ is induced, and if $\sum\lambda_i$ is an isomorphism then we denote $M=\bigoplus M_i$. By the proposition above, if $N$ and $N'$ are submodules of $M$ that $N+N' = M$ and $N \cap N' = 0$, then we may simply write $M = N \oplus N'$.
 
 \begin{definition}
-    A short exact sequence $0\rightarrow A \rightarrow C \rightarrow B \rightarrow 0$ is said to be \textit{split exact} if it is isomorphic to $0\rightarrow A\xrightarrow{\iota}A\oplus B\xrightarrow{\pi}B\rightarrow0$.
+    A short exact sequence $0\rightarrow A \rightarrow C \rightarrow B \rightarrow 0$ is said to be \textit{split exact} if it is isomorphic to $0 \rightarrow A \xrightarrow{\iota} A \oplus B \xrightarrow{\pi} B \rightarrow 0$.
 \end{definition}
 
-Not all short exact sequences are split exact. For example, $0 \rightarrow \bbZ \xrightarrow{\times 2} \bbZ \xrightarrow{\mod 2} \bbZ/2\bbZ \rightarrow 0$ is exact, but $\bbZ \ncong \bbZ \oplus \bbZ/2\bbZ$.
+Not all short exact sequences are split exact. For example, the map $0 \rightarrow \bbZ \xrightarrow{\times 2} \bbZ \xrightarrow{\mod 2} \bbZ/2\bbZ \rightarrow 0$ is exact but $\bbZ \ncong \bbZ \oplus \bbZ/2\bbZ$.
 
 \begin{proposition}
-    For an exact sequence $0 \rightarrow M' \xrightarrow{f} M \xrightarrow{g} M'' \rightarrow 0$ of $A$-modules, the following conditions are equivalent.
+    For exact sequence $0 \rightarrow M' \xrightarrow{f} M \xrightarrow{g} M'' \rightarrow 0$, of $A$-modules the following conditions are equivalent.
     \begin{enumerate}
         \item There exists a homomorphism $\phi: M'' \to M$ such that $g\circ \phi = \id_{M''}$.
         \item There exists a homomorphism $\psi: M \to M'$ such that $\psi\circ f = \id_{M'}$.
@@ -380,38 +380,38 @@ Not all short exact sequences are split exact. For example, $0 \rightarrow \bbZ 
     \end{enumerate}
 \end{proposition}
 \begin{proof}
-    In the definition of split exactness, the isomorphisms on the end terms are the identity maps. To prove $3\Rightarrow1,2$, consider the following diagram with isomorphism $h$.
+    Notice that the isomorphisms between $M'$ and $M''$ may be assumed as identity maps without loss of generality. To prove 3 $\Rightarrow$ 1, 2, think of the below diagram with isomorphism $h$.
     \begin{center}
         \begin{tikzcd}
             0 \arrow[r]& M' \arrow[d, "\id"] \arrow[r, "f"]& M \arrow[d, "h"]\arrow[r, "g"]& M'' \arrow[d, "\id"]\arrow[r]& 0\\
             0 \arrow[r]& M' \arrow[r, "\iota_{M'}"] & M'\oplus M'' \arrow[r, "\pi_{M''}"] & M'' \arrow[r]& 0
         \end{tikzcd}
     \end{center}
-    The desired maps are $\phi=h^{-1}\circ\iota_{M''}$ and $\psi=\pi_{M'}\circ h$. To prove $1\Rightarrow3$, we claim that $M=\Im f\oplus\Im\phi$. For every $x\in M$, $x=(x-\phi(g(x)))+\phi(g(x))$, and $g(x-\phi(g(x)))=0$, so $x-\phi(g(x))\in\Ker g=\Im f$. Also, $\Im f\cap\Im\phi=0$, so the desired decomposition follows. For $2\Rightarrow3$, use $M=\Im f\oplus\Ker\psi$.
+    Then the desired maps are constructed as $\phi = h^{-1} \circ \iota_{M''}$ and $\psi = \pi_{M'} \circ h$. To prove 1 $\Rightarrow$ 3, we claim $M = \Im f \oplus \Im \phi$. For every $x \in M$, $x = (x-\phi(g(x)))+\phi(g(x))$ and $g(x-\phi(g(x))) =0$, so $x-\phi(g(x)) \in \Ker g = \Im f$. $\Im f \cap \Im \phi = 0$ trivially, so the desired isomorphism holds. For 2 $\Rightarrow$ 3, the proof is similar using $M = \Im f \oplus \Ker \psi$.
 \end{proof}
 
 \subsection{Free Modules, Projective Modules, Injective Modules}
 \begin{definition}
-    A (left) module is \textit{free} if it is isomorphic to a direct sum of copies of $R$, indexed by a set $B$. The set $B$ is called a basis of the free module $F$.
+    (Left) \textit{free modules} are modules that are isomorphic to $\bigoplus_{b\in B} R_b$ for some index set $B$. $B$ is a basis of $F$.
 \end{definition}
-For every $R$-module $M$ and map $f:B\to M$, there is a unique $R$-module homomorphism $\tilde f:F\to M$ for which the diagram below commutes.
+For every $R$-module $M$ and mapping $f: B \to M$, there is a unique $R$-module homomorphism $\tilde{f}: F \to M$ for which the diagram below commutes.
 \begin{center}
     \begin{tikzcd}
         B \arrow[rr, "f"] \arrow[rd, hook] & & M\\
         & F  \arrow[ru, dotted, "\tilde{f}"]&
     \end{tikzcd}
 \end{center}
-This is because $\tilde f$ is uniquely determined by the images of the basis elements, $1_b\mapsto f(b)$. An arbitrary $R$-module presented by generators $a_i$ and relations $r_j$ is a quotient of the free module with basis indexed by the generators; the kernel of the quotient map is generated by the relations.
+This is because $\tilde{f}$ is uniquely determined up to the mappings of the basis $1_b \mapsto f(b)$. Consider an arbitrary $R$-module $M = (a_i | r_j)$ given by generators $a_i$ and relations $r_j$. Then $M$ is a quotient module of the free module having $\{a_i\}$ as the basis where $\Ker \tilde{f}$ is generated by $r_j$.
 
 \begin{proposition}
-    Let $R$ be a nonzero commutative ring and $F$ a free $R$-module. Then any two bases of $F$ have the same cardinality. In particular, $R^n\cong R^m$ if and only if $n=m$.
+    Consider $R$ a nonzero commutative ring and a free $R$-module $F$. Then any two bases of $F$ have the same cardinality. Moreover, $R^n \cong R^m$ if and only if $n=m$.
 \end{proposition}
 \begin{proof}
-    It suffices to prove the first assertion. Choose a maximal ideal $I$ of $R$, so $R/I$ is a field. The quotient $F/IF$ is an $R/I$-vector space, and the images of any basis of $F$ form a basis of $F/IF$. Thus any two bases of $F$ have the same cardinality, by the corresponding result for vector spaces.
+    It suffices to prove the first part of the proposition. Take a maximal ideal $I$ of $R$, then $R/I$ is a field. $F/IF$ is a $R/IR=R/I$ module, i.e., a vector space. Verify that two bases $\{v_i\}$ and $\{w_i\}$ of $F$ become $\{\bar{v_i}\}$, $\{\bar{w_i}\}$, bases of $F/IF$ then the desired result follows from the properties of a vector space.
 \end{proof}
 
 \begin{definition}
-    An $R$-module $P$ is called \textit{projective} if, for every surjective $R$-module homomorphism $p:A\to A''$ and every homomorphism $h:P\to A''$, there exists a \textit{lift} $g:P\to A$ such that $p\circ g=h$.
+    A $R$-module $P$ is called \textit{projective} if for every surjective $R$-module homomorphism $p: A \to A''$ and for any $h: P \to A''$, there exists a \textit{lifting}, $g: P \to A$ such that $p \circ g = h$.
     \begin{center}
         \begin{tikzcd}
             & P\arrow[ld, dotted, "\exists g"] \arrow[d, "h"] \\
@@ -425,75 +425,75 @@ Projective modules are closely related to free modules.
     Every free module is projective.
 \end{theorem}
 \begin{proof}
-    Let $F$ be a free module with basis $B$, and let $p:A\to A''$ be surjective and $h:F\to A''$ a homomorphism. For every $b\in B$, choose $a_b\in A$ such that $p(a_b)=h(b)$. The universal property of free modules gives a homomorphism $g:F\to A$ with $g(b)=a_b$, and then $p\circ g=h$.
+    Consider free module $F$ with basis $B$ and surjective map $p: A \to A''$ and $h: F \to A''$. Then for every $b \in B$, there exists an $a \in A$ such that $p(a)=h(b)$. From the universal property of free modules, the map $g$ can  be constructed by mapping $b \mapsto a$.
 \end{proof}
 
-For arbitrary modules, the Hom functor is left exact.
+For arbitrary modules we have seen that the Hom functor is only left exact. 
 \begin{proposition}\label{prop:projhom}
     A module $P$ is projective if and only if $\Hom(P, -)$ is exact.
 \end{proposition}
 \begin{proof}
-    Since $\Hom(P,-)$ is left exact in general, it remains only to check surjectivity at the right end of each short exact sequence.
+    Because we know $\Hom(P, -)$ is left exact in general, we need only check the condition on the rightmost map $A \xrightarrow{p} A'' \rightarrow 0$.
 
     $\Rightarrow$) For each $h \in \Hom(P, A'')$, there exists a map $g: P \to A$ such that $p\circ g = h$, i.e., $p^*(g) = h$. This implies $p^*$ is surjective, and $\Hom(P, A) \xrightarrow{p^*} \Hom(P, A'') \rightarrow 0$ is exact.
 
-    $\Leftarrow$) If $\Hom(P,-)$ is exact, then for every surjection $p:A\to A''$, the induced map $p^*:\Hom(P,A)\to\Hom(P,A'')$ is surjective. Thus every $h:P\to A''$ lifts through $p$, so $P$ is projective.
+    $\Leftarrow$) This direction is similar considering the implications of the other direction's proof.
 \end{proof}
 
-We next give further characterizations and properties of projective modules.
+There are some further results on projective modules that employ similar approaches. 
 
 \begin{proposition}\label{prop:projexact}
-    $P$ is projective if and only if every short exact sequence of the form $0\to A\to B\xrightarrow{p}P\to0$ splits.
+    $P$ is projective if and only if every short exact sequence in the form $0 \to A \to B \xrightarrow{p} P \to 0$ splits.
 \end{proposition}
 \begin{proof}
     $\Rightarrow$) If the sequence above is exact, then regarding the map $\id_P: P \to P$, there exists a map $\phi: P \to B$ such that $p\circ \phi = \id_P$ and thus the sequence splits.
 
-    $\Leftarrow$) Consider the diagram below.
+    $\Leftarrow$) Consider the diagram below
     \begin{center}
         \begin{tikzcd}
             & P\arrow[d, "h"] \\
             B \arrow[r, "p"] & C \arrow[r] & 0
         \end{tikzcd}
     \end{center}
-    To construct the map $P\to B$, use the lifting property of free modules. Since every module is a quotient of a free module, choose a free module $F$ and a surjection $\pi:F\to P$. By hypothesis, the exact sequence $0\to\Ker\pi\to F\to P\to0$ splits, so there is a map $\iota:P\to F$ such that $\pi\circ\iota=\id_P$.
+    Now to construct the map $P \to B$, we `borrow' the properties of a free module. Because every module is a quotient module of a free module, we may take a free module $F$ and surjective map $\pi: F \to P$. Now because of the hypothesis the exact sequence $0 \to \Ker \pi \to F \to P \to 0$ splits, so equivalently there exists a map $\iota: P \to F$ such that $\pi \circ \iota = \id_P$.
     \begin{center}
         \begin{tikzcd}
             0 \arrow[r] & \Ker\pi \arrow[r] & F \arrow[d, "\alpha"]\arrow[r, shift left, "\pi"] & P\arrow[d, "h"]\arrow[l, shift left, "\iota"] \arrow[r] & 0\\
             && B \arrow[r, "p"] & C \arrow[r] & 0
         \end{tikzcd}
     \end{center}
-    Since $h\circ\pi:F\to C$ and free modules are projective, there is a map $\alpha:F\to B$ such that $p\circ\alpha=h\circ\pi$. Thus $p\circ(\alpha\circ\iota)=h$, and $\alpha\circ\iota$ is the desired lift.
+    Because $h \circ \pi$ maps $F\to C$ and free modules are projective, there exist a map $\alpha: F\to B$ which makes $p \circ \alpha = h \circ \pi$, and thus we obtain $p \circ (\alpha \circ \iota) = h$, with $\alpha \circ\iota$ the desired map.
 \end{proof}
 \begin{corollary}
-    If $A\subset B$ is a submodule and $B/A$ is projective, then $A$ has a complement; that is, $B=A\oplus C$ for some submodule $C$.
+    If $A\subset B$ is a submodule and $B/A$ is projective, then $A$ has a complement, i.e., $B = A\oplus C$ for some $C$.
 \end{corollary}
 \begin{proof}
     This is because $0 \to A=\Ker\pi \to B \xrightarrow{\pi} B/A \to 0$ splits.
 \end{proof}
 
-The following theorem relates free modules and projective modules.
+The below theorem states the relation between free modules and projective modules.
 \begin{theorem}
-    An $R$-module $P$ is projective if and only if it is a direct summand of a free module.
+    $P$ is a projective module if and only if $P$ is a direct summand of a free module $F$.
 \end{theorem}
 \begin{proof}
     $\Rightarrow$) There is a free module $F$ and surjective map $\pi: F\to P$. Then $0 \to \Ker\pi \to F \xrightarrow{\pi} P \to 0$ splits, so $F \cong P \oplus \Ker\pi$.
 
-    $\Leftarrow$) Suppose $F=P\oplus Q$ is free. Given a surjection $p:A\to A''$ and a map $h:P\to A''$, extend $h$ to $\widetilde h:F\to A''$ by setting it to zero on $Q$. Since $F$ is projective, $\widetilde h$ lifts through $p$ to a map $\widetilde g:F\to A$. Restricting $\widetilde g$ to $P$ gives a lift of $h$, so $P$ is projective.
+    $\Leftarrow$) The proof is essentially same to the proof done before.
 \end{proof}
 \begin{corollary}
-    The following consequences hold.
+    There are some corollaries that follow.
     \begin{enumerate}
         \item Every direct summand of a projective module is projective.
         \item Every direct sum of projective modules is projective.
     \end{enumerate}
 \end{corollary}
 
-Injective modules are conceptually dual to projective modules, although their properties are more complicated.
+Injective modules are conceptually dual to projective modules. However its properties are much more complicated.
 \begin{definition}
     An $R$-module $E$ is called \textit{injective} if for every injective $R$-module homomorphism $i: A' \to A$ and homomorphisms $f: A' \to E$, there exists an extension $g: A \to E$ such that $g\circ i = f$. 
 \end{definition}
 
-As for projective modules in \cref{prop:projhom}, injectivity of $E$ is equivalent to exactness of the Hom functor $\Hom(-,E)$. The dual of \cref{prop:projexact}, stated below, is harder to prove; we return to its proof later. The $\Rightarrow$ direction follows as in the projective case.
+As shown for projective modules in \cref{prop:projhom}, it is also true that injectivity of $E$ is equivalent to the exactness of Hom functor $\Hom(-, E)$. However the dual of \cref{prop:projexact}, written below is harder to show and we will return to the proof later on. Notice that the $\Rightarrow$ direction can be trivially proved similarly to the projective case.
 
 \begin{proposition}\label{prop:injexact}
     $E$ is injective if and only if every short exact sequence of the form $0 \to E \to B \to C \to 0$ splits.
@@ -507,37 +507,37 @@ As for projective modules in \cref{prop:projhom}, injectivity of $E$ is equivale
 \end{proof}
 
 \begin{proposition}
-    If $E_k$ is injective for every index $k$, then $\prod_k E_k$ is injective.
+    If $E_k$ is injective for every index $k$, then $\prod E_k$ is injective. 
 \end{proposition}
 \begin{proof}
-    Given a map $f:A'\to\prod_k E_k$, let $f_k=\pi_k\circ f$. Each $f_k$ extends to a map $g_k:A\to E_k$, and the product of the $g_k$ gives the required extension of $f$.
+    For map $f: A' \to \prod E_k$, take $f_k: \pi_k \circ f$ which each extends to $g_k$, and take their product.
 \end{proof}
 
 \begin{proposition}
-    Every direct summand of an injective module is injective.
+    Every direct summand of an injective modules is injective.
 \end{proposition}
 \begin{proof}
-    Suppose $E_1\oplus E_2$ is injective. A homomorphism $f:A'\to E_1$ induces $\iota_1\circ f:A'\to E_1\oplus E_2$. Extend this map to $g:A\to E_1\oplus E_2$ and compose with the projection $\pi_1$ to obtain an extension $\pi_1\circ g:A\to E_1$ of $f$.
+    Suppose $E_1\oplus E_2$ is injective. Then homomorphism $f: A' \to E_1$ may be extended to $\iota_1\circ f: A' \to E_1\oplus E_2$, and injectivity of $E_1\oplus E_2$ induces map $g: A \to E_1 \oplus E_2$, which can be restricted to $\pi_1 \circ g: A \to E_1$.
 \end{proof}
 
 \begin{theorem}[Baer Criterion]
     A left $R$-module $E$ is injective if and only if every $R$-module homomorphism $f:I\to E$, for a left ideal $I\subset R$, extends to a homomorphism $g:R\to E$.
 \end{theorem}
 \begin{proof}
-    The $\Rightarrow$ direction follows from injectivity. We prove the converse. Given an injective map $i:A\to B$ and a homomorphism $f:A\to E$, identify $A$ with its image in $B$. Let $S$ be the set of intermediate extensions $(A',g')$, where $A\subset A'\subset B$ and $g':A'\to E$ extends $f$, ordered by extension. Every chain has an upper bound, so Zorn's lemma gives a maximal element $(A_0,g_0)\in S$.
+    The $\Rightarrow$ direction is trivial. We only need to prove the $\Leftarrow$ direction. For injective map $i: A \to B$ and homomorphism $f: A \to E$ for a module $E$ that satisfies the condition, think of the set of all `intermediate' extensions, i.e., $S = \{(A', g') \,|\, A\subset A'\subset B, g'|_A = f\}$, and define partial order in $S$ as extension. Zorn's lemma's conditions can be verified, and therefore there exists a maximal element $(A_0, g_0) \in S$.
     
-    Suppose $A_0\neq B$. Choose $b\in B\setminus A_0$. Then $I=\{r\in R\mid rb\in A_0\}$ is a left ideal of $R$, and $h:I\to E$, defined by $h(r)=g_0(rb)$, is an $R$-module homomorphism. By hypothesis, $h$ extends to $h^*:R\to E$. Define $g_1:A_0+Rb\to E$ by $g_1(a+rb)=g_0(a)+h^*(r)$. If $a+rb=a'+r'b$, then $(r-r')b=a'-a$, so $h^*(r-r')=g_0(a'-a)$; hence $g_1$ is well-defined. It extends $g_0$, contradicting maximality. Therefore $A_0=B$, and the desired extension exists.
+    Suppose $A_0 \neq B$. We want to provide an extension $g_1$ of $g$ to induce contradiction. Select any $b \in B \setminus A_0$. Then $I = \{r\in R \,|\, rb\in A_0\}$ is an ideal of $R$ and there exists a map $h: I \to E$ such that $h: r \mapsto g_0(rb)$. Due to the hypothesis, $h$ may be extended to $h^*: R \to E$ such that $h^*|_I = h$. We now define $g_1: A_0 + \langle b \rangle \to E$ as $g_1: a+rb \mapsto g_0(a)+h^*(r)$. This map is well defined (it was constructed to be so) and extends $g_0$, so the proof is complete.
 \end{proof}
 
 \begin{definition}
-    Let $R$ be an integral domain and $M$ an $R$-module. An element $m\in M$ is \textit{divisible by $r\in R$} if there is an element $m'\in M$ such that $m=rm'$. The module $M$ is \textit{divisible} if every $m\in M$ is divisible by every nonzero element of $R$.
+    For an integral domain $R$, and $R$-module $M$, and element $m\in M$ is \textit{divisible by $r \in R$} if there exists a $m' \in M$ such that $m = rm'$. $M$ is \textit{divisible} if every $m \in M$ is divisible by any nonzero element in $R$.
 \end{definition}
 
 \begin{lemma}
     If $R$ is an integral domain, then every injective $R$-module is divisible.
 \end{lemma}
 \begin{proof}
-    Suppose $E$ is an injective $R$-module, $e\in E$, and $0\neq r_0\in R$. Define $f:(r_0)\to E$ by $f(r_0)=e$. This map is well-defined because $R$ is an integral domain. By injectivity, it extends to $g:R\to E$, and $r_0g(1)=g(r_0)=e$. Thus $E$ is divisible.
+    Suppose $E$ is an injective $R$-module and $e \in E, r_0 \in R$. Construct a map $f: \langle r_0 \rangle \to E$ with $r_0 \mapsto e$. This map is unique and well defined because $R$ is an integral domain. Then $f$ extends to $g: R \to E$ with $g(r_0) = e$, implying $r_0g(1) = e$. Thus $E$ is divisible.
 \end{proof}
 
 \begin{proposition}
@@ -548,59 +548,59 @@ As for projective modules in \cref{prop:projhom}, injectivity of $E$ is equivale
     \end{enumerate}
 \end{proposition}
 \begin{proof}
-    For 1, use Baer's criterion. Let $f:I\to Q$ be an $R$-module homomorphism for an ideal $I\subset R$. If $I=0$, the zero map extends $f$. Otherwise, choose $0\neq a\in I$ and define $g:R\to Q$ by $g(1)=f(a)/a$. For every $r\in I$, $a f(r)=f(ar)=r f(a)$, so $g(r)=r f(a)/a=f(r)$. Thus $g$ extends $f$.
+    For 1, we utilise Baer criterion and consider maps $f: I \to Q$ for ideals $I \subset R$. Take any $a \in I$, then the map $g: R\to Q$ given by $g: 1 \mapsto f(a)/a$ extends $f$. It is easily shown that this map is well defined and is unique regardless of the choice of $a$.
 
-    The proof of 2 is similar. If $I=0$, extend the zero map by zero. Otherwise choose $0\neq a\in I$ and define $g:R\to E$ by $g(1)=a^{-1}f(a)$, using the $Q$-vector space structure on $E$. For every $r\in I$, $a f(r)=f(ar)=r f(a)$, so $g(r)=f(r)$.
+    2 is done similarly. For map $f: I \to E$, choose any $a \in I$ and define $g: R \to E$ given by $1 \mapsto (1/a)f(a)$. This map is also well defined and is unique regardless of the choice of $a$.
 \end{proof}
 
 \begin{corollary}
-    If $R$ is a principal ideal domain, then:
+    If $R$ is a principal ideal domain, 
     \begin{enumerate}
         \item A module $E$ is injective if and only if it is divisible.
         \item Every quotient of an injective module is injective.
     \end{enumerate}
 \end{corollary}
 \begin{proof}
-    We already know that an injective module is divisible. Conversely, suppose $E$ is divisible and let $f:I=(a)\to E$ be a homomorphism. If $a=0$, then $I=0$ and the zero map extends $f$. If $a\neq0$, choose $e\in E$ such that $ae=f(a)$, and define $g:R\to E$ by $g(1)=e$. For every $r\in R$, $g(ra)=r ae=r f(a)=f(ra)$, so $g$ extends $f$. Baer's criterion shows that $E$ is injective. The second assertion follows because quotients of divisible modules are divisible.
+    We already know $E$ is divisible if it is injective, we prove the other direction. Suppose $E$ is divisible, and take a homomorphism $f: I=\langle a\rangle \to E$. $g: R \to E$ given by $1 \mapsto f(a)/a$ is an extension of $f$. Thus $E$ is injective. 2 follows from the fact that quotient modules of divisible modules are divisible.
 \end{proof}
 
 \begin{corollary}
-    Every abelian group $M$ can be embedded as a subgroup of an injective abelian group.
+    Every abelian group $M$ can be embedded as a subgroup of some injective abelian group.
 \end{corollary}
 \begin{proof}
-    The group $\bbQ/\bbZ$ is divisible and hence injective as a $\bbZ$-module. It is also a cogenerator: for every nonzero $m\in M$, there is a homomorphism $\chi:M\to\bbQ/\bbZ$ with $\chi(m)\neq0$. Indeed, first define such a homomorphism on the cyclic subgroup generated by $m$, then extend it to $M$ by injectivity. Therefore the evaluation map $M\to(\bbQ/\bbZ)^{\Hom_\bbZ(M,\bbQ/\bbZ)}$, given by $m\mapsto(\chi(m))_\chi$, is injective. The target is injective by the product proposition above.
+    Every abelian group is a quotient of a free $Z$-module, i.e., $M \cong \bigoplus \bbZ / K \subset \bigoplus\bbQ / K$ which is injective.
 \end{proof}
 
-We next prove a generalization of this corollary, using the following lemma.
+Next, we proceed to prove a generalized version of this corollary. Before that there is one lemma we utilise.
 
 \begin{lemma}
     For a divisible abelian group $D$ and ring $R$, $\Hom_\bbZ(R, D)$ is an injective $R$-module.
 \end{lemma}
 \begin{proof}
-    Recall that $\Hom_\bbZ(R,D)$ has an $R$-module structure given by $(af)(r)=f(ra)$. By Baer's criterion, consider a left ideal $I$ of $R$ and an $R$-module homomorphism $f:I\to\Hom_\bbZ(R,D)$. Composing $f$ with evaluation at $1_R$ gives a homomorphism $\phi:I\to D$ of abelian groups. Since $D$ is divisible, it is injective as a $\bbZ$-module, so $\phi$ extends to $\psi:R\to D$. Define $g:R\to\Hom_\bbZ(R,D)$ by $[g(r)](s)=\psi(sr)$. This is an $R$-module homomorphism extending $f$.
+    Recall that $\Hom_\bbZ(R, D)$ has a $R$-module structure given by $(af)(r) = f(ra)$. Using Baer Criterion we consider an ideal $I$ of $R$ and $R$-module homomorphism $f: I \to \Hom_\bbZ(R, D)$. Notice that this map composed with the evaluation at $1_R$, induces a map $\phi: I \to D$ which is a $\bbZ$-module homomorphism. Because divisibility and injectivity are equivalent in modules over PIDs, especially abelian groups, $\phi$ extends to $\psi: R \to D$. Now we recover the map $g: R \to \Hom_\bbZ(R, D)$ from $\psi$ by constructing $[g(r)](s)=\psi(sr)$. It is easily verified that $g$ is a valid extension of $f$.
 \end{proof}
 
-The following theorem follows from the results established above.
+The proof of the theorem below is rather simple given the results we have obtained hitherto. 
 \begin{theorem}
     Every $R$-module $M$ can be embedded in an injective $R$-module.
 \end{theorem}
 \begin{proof}
-    The map $M\to\Hom_\bbZ(R,M)$ given by $m\mapsto(r\mapsto rm)$ is an injective $R$-module homomorphism. Since the underlying abelian group of $M$ embeds in a divisible abelian group $D$, the induced map $\Hom_\bbZ(R,M)\to\Hom_\bbZ(R,D)$ is injective. By the preceding lemma, $\Hom_\bbZ(R,D)$ is an injective $R$-module.
+    $M$ is embedded in $\Hom_\bbZ(R, M)$ by the mapping $m \mapsto (r \mapsto rm)$. Now we need only concern the $Z$-module structure of $M$, which enables us to embedded $M$ inside a divisible abelian group, say $D$. $\Hom_\bbZ(R, M)$ is obviously embedded in $\Hom_\bbZ(R, D)$, which is an injective $R$-module.
 \end{proof}
 
-We now return to the proposition stated earlier.
+We finally return to the proposition we initially claimed.
 
 \begin{proof}[Proof of \cref{prop:injexact}]
-    The $\Rightarrow$ direction is similar to the projective case. For the converse, embed $E$ in an injective module $M$. The sequence $0\to E\to M\to M/E\to0$ splits by hypothesis, so $M\cong E\oplus M/E$. Since every direct summand of an injective module is injective, $E$ is injective.
+    The $\Rightarrow$ direction is similar to the projective case. For the $\Leftarrow$ direction, $E$ is embedded in an injective module $M$, so $0 \to E \to M \to M/E \to 0$ is exact, and therefore splits. $M \cong E \oplus M/E$, and because every direct summand of an injective module is injective, $E$ is injective.
 \end{proof}
 
 \begin{definition}
-    Let $M$ be an $R$-module contained in an injective module $E$. The module $E$ is called an \textit{injective envelope} of $M$ if no proper injective submodule $E'$ of $E$ contains $M$.
+    For $R$-module $M$ and $M \subset E$ for injective $E$, $E$ is called the \textit{injective envelope} if there is no injective $E'$ such that $M \subset E' \subset E$.
 \end{definition}
 
 \subsection{The Dual Space and Dual Modules}
 \begin{definition}
-    For a commutative ring $A$ and an $A$-module $E$, the \textit{dual module} is $E^\vee=\Hom_A(E,A)$, and its elements are called \textit{functionals}. Commutativity ensures that the pointwise scalar action makes this a left $A$-module.
+    For a commutative ring $A$ and $A$-module $E$, the \textit{dual module} is defined as $E^\vee=\Hom_A(E, A)$ and its elements are called \textit{functionals}. Commutativity was required to make the dual module a left $A$-module.
 \end{definition}
 
 \begin{theorem}
@@ -611,16 +611,16 @@ We now return to the proposition stated earlier.
 \end{proof}
 
 \begin{corollary}
-    For a finite-rank free module $E$, the evaluation map $E\to E^{\vee\vee}$, given by $x\mapsto(f\mapsto\langle x,f\rangle)$ with $\langle x,f\rangle=f(x)$, is an isomorphism.
+    For finite rank free module $E$, $E \cong E^{\vee\vee}$ and $x \mapsto (f \mapsto \langle x, f\rangle)$ gives an isomorphism. ($\langle x, f\rangle = f(x)$)
 \end{corollary}
 
-For an infinite-rank free module, the evaluation map $E\to E^{\vee\vee}$ is injective but not surjective.
+Note that for infinite rank free modules, $E \to E^{\vee\vee}$ is an injection but is not an isomorphism.
 
 \begin{theorem}
-    If $U,V,W$ are finite-rank free modules and $0\to W\to V\to U\to0$ is exact, then $0\to U^\vee\to V^\vee\to W^\vee\to0$ is exact.
+    If $U, V, W$ are finite-rank free modules, with $0 \to W \to V \to U \to 0$ exact, then $0 \to U^\vee \to V^\vee \to W^\vee \to 0$ is exact. 
 \end{theorem}
 \begin{proof}
-    Since $U$ is free, it is projective, so the original sequence splits. Dualizing the resulting direct sum decomposition gives the asserted exact sequence.
+    $U$ is free and hence projective. Thus the original sequence splits and the dual sequence has the dual splitting identities.
 \end{proof}
 
 \end{document}

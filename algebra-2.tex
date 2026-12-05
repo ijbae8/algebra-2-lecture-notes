@@ -1,4 +1,4 @@
-\documentclass[11pt]{article}
+\documentclass[10pt]{article}
 
 \usepackage[left=3cm, right=3cm, top=4cm, bottom=4cm]{geometry}
 \usepackage{amsmath, amssymb, amsthm}
@@ -8,6 +8,7 @@
 \usepackage{xcolor}
 \usepackage{hyperref}
 \usepackage{tikz-cd}
+\usetikzlibrary{tikzmark}
 \usepackage{mathtools}
 \usepackage[capitalize]{cleveref}
 
@@ -37,22 +38,41 @@
 \newcommand{\CalF}{\mathcal{F}}
 \newcommand{\CalG}{\mathcal{G}}
 \newcommand{\CalJ}{\mathcal{J}}
+\newcommand{\CalA}{\mathcal{A}}
+\newcommand{\CalO}{\mathcal{O}}
+\newcommand{\Frakp}{\mathfrak{p}}
+\newcommand{\Frakq}{\mathfrak{q}}
+\newcommand{\FrakP}{\mathfrak{P}}
+\newcommand{\FrakQ}{\mathfrak{Q}}
+\newcommand{\Frakm}{\mathfrak{m}}
+\newcommand{\FrakM}{\mathfrak{M}}
+\newcommand{\Fraka}{\mathfrak{a}}
+\newcommand{\Frako}{\mathfrak{o}}
 
 \newcommand{\bbZ}{\mathbb{Z}}
 \newcommand{\bbQ}{\mathbb{Q}}
+\newcommand{\bbN}{\mathbb{N}}
 
-\newcommand{\Ob}{\mathrm{Ob}}
-\newcommand{\Mor}{\mathrm{Mor}}
-\newcommand{\Hom}{\mathrm{Hom}}
-\newcommand{\Aut}{\mathrm{Aut}}
-\newcommand{\Nat}{\mathrm{Nat}}
-\newcommand{\ev}{\mathrm{ev}}
-\newcommand{\id}{\mathrm{id}}
-\newcommand{\tor}{\mathrm{tor}}
-\newcommand{\Ker}{\mathrm{Ker\,}}
-\newcommand{\Coker}{\mathrm{Coker}}
-\renewcommand{\Im}{\mathrm{Im\,}}
-\newcommand{\Frac}{\mathrm{Frac}}
+\DeclareMathOperator{\Ob}{Ob}
+\DeclareMathOperator{\Mor}{Mor}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\ev}{ev}
+\DeclareMathOperator{\id}{id}
+\newcommand{\tor}{tor}
+\newcommand{\dec}{\mathrm{dec}}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Coker}{Coker}
+\let\Im\undefined
+\DeclareMathOperator{\Im}{Im}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\spn}{span}
 
 \newcommand{\Set}{\mathbf{Set}}
 \newcommand{\Ab}{\mathbf{Ab}}
@@ -81,22 +101,22 @@
         \item a composition map $\mathrm{Mor}(B, C) \times \Mor(A, B) \to \Mor(A, C)$ that satisfies the following properties
         \begin{enumerate}
             \item The morphism classes $\Mor(A,B)$ are pairwise disjoint for distinct ordered pairs $(A,B)$.
-            \item For each $A \in \Ob(\CalC)$ and identity map $1_A \in \Mor(A, A)$, such that $f\circ 1_A = f$, $1_A \circ g = g$ for every $f \in \Mor(A, B)$ and $g \in \Mor(B, A)$.
+            \item For each $A \in \Ob(\CalC)$, there exists an identity morphism $1_A \in \Mor(A,A)$ such that $f\circ 1_A=f$ and $1_A\circ g=g$ for every $f\in\Mor(A,B)$ and $g\in\Mor(B,A)$.
             \item Associativity, $(h\circ g)\circ f = h\circ (g\circ f)$.
         \end{enumerate}
     \end{itemize}
 \end{definition}
 
 \begin{definition}
-    An \textit{endomorphism} is a morphism into itself, i.e. $f \in \Mor(A, A)$.
+    An \textit{endomorphism} is a morphism from an object to itself, i.e., $f\in\Mor(A,A)$.
 \end{definition}
 
 \begin{definition}
-    An \textit{isomorphism} is a morphism $f \in \Mor(A, B)$ for which exists a morphism $g \in \Mor(B, A)$ such that $f\circ g = 1_B$ and $g\circ f = 1_A$.
+    An \textit{isomorphism} is a morphism $f \in \Mor(A, B)$ for which there exists a morphism $g \in \Mor(B, A)$ such that $f\circ g = 1_B$ and $g\circ f = 1_A$.
 \end{definition}
 
 \begin{definition}
-    An \textit{automorphism} is a morphism that is both an endomorphism and an isomorphism. Notice that $\Aut(A)$, the set of all automorphisms of $A$, form a group.
+    An \textit{automorphism} is a morphism that is both an endomorphism and an isomorphism. Notice that $\Aut(A)$, the set of all automorphisms of $A$, forms a group.
 \end{definition}
 
 We find that familiar mathematical objects form categories. For example, we may think of the category whose objects are all the sets, and morphisms are mappings from sets. We may also construct categories whose objects are the set of all groups, abelian groups, or rings, where morphisms are the corresponding homomorphisms. Now we move our focus to a category we are not that familiar with.
@@ -129,11 +149,11 @@ Now we revisit the concept of products and coproducts in general categories. But
     Universal objects are unique up to isomorphism.
 \end{proposition}
 \begin{proof}
-    Suppose $P, P'$ are universally attracting objects in $\CalC$. There exist morphisms $f: P \to P'$ and $g: P' \to P$. $f\circ g = P' \to P'$ and $g \circ f = P \to P$ and they are identity maps $1_{P'}$ and $1_P$ due of uniqueness. Thus $P$ and $P'$ are isomorphic. Uniqueness of universally repelling objects are shown in a similar way.
+    Suppose $P,P'$ are universally attracting objects in $\CalC$. There exist morphisms $f:P\to P'$ and $g:P'\to P$. By uniqueness, $f\circ g=1_{P'}$ and $g\circ f=1_P$. Thus $P$ and $P'$ are isomorphic. Uniqueness of universally repelling objects is shown in a similar way.
 \end{proof}
 
 \begin{definition}
-    Let $\CalC$ be a category, and objects $A_i \in \CalC$ for $i \in I$. The \textit{product} of $A_i$, denoted by $\prod_{i\in I} A_i$ is an object in $\CalC$ together with morphisms $\pi_i: \prod A_i \to A_i$ that satisfy the following property. For every object $P \in \CalC$ and morphisms $f_i: P \to A_i$, there exist a unique morphism $f: P \to \prod A_i$ that satisfies $\pi_i \circ f = f_i$ for every $i \in I$, i.e., the following diagram is commutative.
+    Let $\CalC$ be a category, and let $A_i \in \CalC$ for $i \in I$ be objects. The \textit{product} of $A_i$, denoted by $\prod_{i\in I} A_i$, is an object in $\CalC$ together with morphisms $\pi_i: \prod A_i \to A_i$ that satisfy the following property. For every object $P \in \CalC$ and morphisms $f_i: P \to A_i$, there exists a unique morphism $f: P \to \prod A_i$ that satisfies $\pi_i \circ f = f_i$ for every $i \in I$, i.e., the following diagram is commutative.
     \begin{center}
         \begin{tikzcd}
             & P \arrow[d, "!\exists f"] \arrow[ddl, bend right, "f_i"] \arrow [ddr, bend left, "f_j"]\\
@@ -146,7 +166,7 @@ Now we revisit the concept of products and coproducts in general categories. But
 The coproduct is defined in the dual way.
 
 \begin{definition}
-    The \textit{coproduct} of $A_i$, denoted by $\coprod_{i\in I} A_i$ is an object in $\CalC$ together with morphisms $\iota_i: A_i \to \coprod A_i$ that satisfy the following property. For every object $P \in \CalC$ and morphisms $f_i: A_i \to P$, there exist a unique morphism $f: \coprod A_i \to P$ that satisfies $f \circ \iota_i = f_i$ for every $i \in I$, i.e., the following diagram is commutative.
+    The \textit{coproduct} of $A_i$, denoted by $\coprod_{i\in I} A_i$, is an object in $\CalC$ together with morphisms $\iota_i: A_i \to \coprod A_i$ that satisfy the following property. For every object $P \in \CalC$ and morphisms $f_i: A_i \to P$, there exists a unique morphism $f: \coprod A_i \to P$ that satisfies $f \circ \iota_i = f_i$ for every $i \in I$, i.e., the following diagram is commutative.
     \begin{center}
         \begin{tikzcd}
             & P \\
@@ -156,7 +176,7 @@ The coproduct is defined in the dual way.
     \end{center}
 \end{definition}
 
-Products and coproducts may be formulated as universal objects in special categories. We define a category $\CalD$ whose objects are objects of $\CalC$ paired with a collection of morphisms into $A_i$ for all $i\in I$. For $P, Q \in \CalD$ with morphisms $f_i: P \to A_i$, $g_i: Q \to A_i$, let $Mor(P, Q)$ consist of morphisms $h: P \to Q$ which makes $g_i \circ h = f_i$ for every $i\in I$. The products is the universally attracting object in this category and hence are unique up to isomorphism. Similarly, coproducts are universally repelling objects in a similarly constructed category.
+Products and coproducts may be formulated as universal objects in special categories. We define a category $\CalD$ whose objects are objects of $\CalC$ paired with a collection of morphisms into $A_i$ for all $i\in I$. For $P,Q\in\CalD$ with morphisms $f_i:P\to A_i$ and $g_i:Q\to A_i$, let $\Mor(P,Q)$ consist of morphisms $h:P\to Q$ such that $g_i\circ h=f_i$ for every $i\in I$. The product is a terminal object in this category and is therefore unique up to isomorphism. Similarly, a coproduct is an initial object in the corresponding category.
 
 Now we define \textit{functors}, which are maps between categories. There are two types of functors, namely \textit{covariant} functors and \textit{contravariant} functors. 
 \begin{definition}
@@ -166,7 +186,7 @@ Now we define \textit{functors}, which are maps between categories. There are tw
     A \textit{contravariant functor} $\CalF: \CalC\to\CalD$ assigns an object $\CalF(A)\in\Ob(\CalD)$ to every object $A\in\Ob(\CalC)$ and a morphism $\CalF(f):\CalF(B)\to\CalF(A)$ to every morphism $f:A\to B$. It preserves identities and reverses composition: $\CalF(1_A)=1_{\CalF(A)}$ and $\CalF(g\circ f)=\CalF(f)\circ\CalF(g)$ whenever defined.
 \end{definition}
 
-One example of a trivial functor is the \textit{forgetful functor}, a functor that maps the category of groups into the category of sets by simply `forgetting' the information of the operations of each group. Forgetful functors may also be defined from categories other that groups, such as rings into sets. Another example is the functor that maps $\Set$ into $\Ab$, by $S \mapsto F_{ab}(S)$.
+One example of a functor is the \textit{forgetful functor}, a functor that maps the category of groups into the category of sets by simply `forgetting' the information of the operations of each group. Forgetful functors may also be defined from categories other than groups, such as rings into sets. Another example is the functor that maps $\Set$ into $\Ab$, by $S \mapsto F_{ab}(S)$.
 
 An important functor is the \textit{Hom functor}.
 
@@ -196,7 +216,7 @@ A classic example of natural transformations is that of the double dual. Conside
         W \arrow[r, "H_W"] & W^{**}
     \end{tikzcd}
 \end{center}
-The diagram above is commutative, and thus $H$ is a natural transformation. The notion of natural transformations give rise to another category, whose objects are functors between two fixed categories and morphisms are natural transformations between them.
+The diagram above is commutative, and thus $H$ is a natural transformation. The notion of natural transformations gives rise to another category, whose objects are functors between two fixed categories and morphisms are natural transformations between them.
 
 \begin{definition}
     A covariant functor $\CalF: \CalC \to \Set$ is \textit{representable} if there exists an object $X \in \CalC$ such that $\Hom(X, -) \cong \CalF$ ($\Hom(-, X) \cong \CalF$ if $\CalF$ is contravariant). 
@@ -205,7 +225,7 @@ The diagram above is commutative, and thus $H$ is a natural transformation. The 
 For example, consider the functors $L, M: \Grp \to \Set$ given by $L: G \mapsto \Hom(\mathbb{Z}, G)$ and $M$ the forgetful functor. Define the natural transformation $H_G: \phi \mapsto \phi(1)$, then $H$ is a natural isomorphism, hence $M$ is representable.
 
 \begin{lemma}[Yoneda Lemma]
-    Let $\CalC$ be a locally small category. For any functor $\CalF: \CalC \to \Set$ and $A \in \CalC$, $\Nat(\Hom(A, -), \CalF) \cong \CalF(A)$ given by $\ev_{\id}$. Moreover, naturality holds on $\CalC$ and $A$.
+    Let $\CalC$ be a locally small category. For any functor $\CalF: \CalC \to \Set$ and $A \in \CalC$, evaluation at $\id_A$ gives a bijection $\Nat(\Hom(A,-),\CalF)\cong\CalF(A)$, natural in $A$ and $\CalF$.
 \end{lemma}
 \begin{proof}
     First we prove there exists a bijection $\Nat(\Hom(A, -), \CalF) \cong \CalF(A)$ such that $\alpha \mapsto \alpha_A(\id_A)$. To construct the inverse, our goal is to find a unique natural transformation $\Psi: \Hom(A, -) \to \CalF$ such that $\Psi_A(id_A) = x$ when given $x \in \CalF(A)$. Thus we consult the commutative diagram below for $f \in \Hom(A, B)$.
@@ -250,7 +270,7 @@ For example, consider the functors $L, M: \Grp \to \Set$ given by $L: G \mapsto 
 \begin{definition}
     For categories $\CalC$ and $\CalD$, functors $\CalF:\CalC\to\CalD$ and $\CalG:\CalD\to\CalC$ form an \textit{adjoint pair} if there are bijections $\Phi_{c,d}:\Mor_\CalD(\CalF c,d)\cong\Mor_\CalC(c,\CalG d)$ for every $c\in\CalC$ and $d\in\CalD$, natural in both variables. In this situation, $\CalF$ is called the \textit{left adjoint} of $\CalG$, and $\CalG$ the \textit{right adjoint} of $\CalF$.
 \end{definition}
-For example, consider $\CalF: \Set \to \Grp$ the free abelian group functor $S \mapsto F_{ab}(S)$ and $\CalG: \Grp \to \Set$ the forgetful functor. Then $(\CalF, \CalG)$ is an adjoint pair, where the isomorphism $\Phi_{c, d}: \Mor_\Grp(F_{ab}(c), d) \cong \Mor_\Set (c, \CalG(d))$ holds trivially.
+For example, let $\CalF:\Set\to\Ab$ be the free abelian group functor, $S\mapsto F_{ab}(S)$, and let $\CalG:\Ab\to\Set$ be the forgetful functor. Then $(\CalF,\CalG)$ is an adjoint pair. The bijection $\Mor_\Ab(F_{ab}(S),A)\cong\Mor_\Set(S,\CalG(A))$ sends a homomorphism to its restriction to the free generators.
 
 Limits and colimits are concepts that extend the notion of products and coproducts. 
 
@@ -269,10 +289,10 @@ Products and coproducts are special instances of limits and colimits that arise 
 
 \section{Modules}
 \subsection{Module Homomorphisms, Exact Sequences, and Direct Sums}
-We follow the convention Serge Lang's textbook and restrict our attention to rings with the identity element and ring homomorphisms that preserve the identity element.
+We follow the convention in Serge Lang's textbook and restrict our attention to rings with the identity element and ring homomorphisms that preserve the identity element.
 
 \begin{definition}
-    For a ring $A$, a \textit{(left) module} $M$ over $A$ is an abelian group with operation $\cdot: A\times M \to M$ such that $(a+b)x=ax+bx, a(x+y)=ax+ay, (ab)x=a(bx)$ for every $a, b \in A$ and $x, y \in M$.
+    For a ring $A$, a \textit{(left) module} $M$ over $A$ is an abelian group with an action $\cdot:A\times M\to M$ such that $(a+b)x=ax+bx$, $a(x+y)=ax+ay$, $(ab)x=a(bx)$, and $1_Ax=x$ for every $a,b\in A$ and $x,y\in M$.
 \end{definition}
 
 When $A$ is a field, an $A$-module is a vector space with $\cdot$ as the scalar multiplication. Every commutative group is a $\bbZ$-module with $n\cdot a=na$. For any ring $A$, every left ideal of $A$ is a module over $A$.
@@ -290,10 +310,10 @@ When $A$ is a field, an $A$-module is a vector space with $\cdot$ as the scalar 
 \end{definition}
 
 \begin{definition}
-    For $A$-modules $X$ and $X'$, $\Hom_A(X, X')$, the collection morphisms in the category of $A$-modules, is an abelian group with operation $(f+g)(m)=f(m)+g(m)$.
+    For $A$-modules $X$ and $X'$, $\Hom_A(X, X')$, the collection of morphisms in the category of $A$-modules, is an abelian group with operation $(f+g)(m)=f(m)+g(m)$.
 \end{definition}
 
-If $A$ is a commutative ring, note that $\Hom_A(X, X')$ itself is an $A$-module with action $(af)(m) = af(m)$. Commutativity is required because $(ab)f(x)=f(abx)=f(bax)$ and $ab \neq ba$ does not hold generally.
+If $A$ is commutative, then $\Hom_A(X,X')$ is itself an $A$-module with action $(af)(x)=af(x)$. Commutativity ensures that $af$ is $A$-linear: $(af)(bx)=abf(x)=baf(x)=b(af)(x)$.
 
 The Hom functor can be seen as mapping $\Hom_A(X, -): \Mod_A \to \Ab$.
 
@@ -305,7 +325,7 @@ The Hom functor can be seen as mapping $\Hom_A(X, -): \Mod_A \to \Ab$.
 \end{definition}
 
 \begin{definition}
-    A \textit{short exact sequence} is sequence of the form of below.
+    A \textit{short exact sequence} is an exact sequence of the following form.
     \begin{align*}
         0 \rightarrow X' \xrightarrow{f} X \xrightarrow{g} X'' \rightarrow 0
     \end{align*}
@@ -342,7 +362,7 @@ The Hom functor can be seen as mapping $\Hom_A(X, -): \Mod_A \to \Ab$.
         \prod M_i &= \{(a_i)_{i\in I} \,|\, a_i \in M_i\}\\
         \bigoplus M_i &= \{(a_i)_{i\in I} \,|\, a_i \in M_i \text{ and } a_i=0\text{ for all but finitely many }i\}
     \end{align*}
-    The direct product and direct sum is a product and coproduct in the category of modules. The proof is so elementary we omit it.
+    The direct product and direct sum are the categorical product and coproduct, respectively. The proof is so elementary we omit it.
 \end{definition}
 
 \begin{proposition}
@@ -380,7 +400,7 @@ Not all short exact sequences are split exact. For example, the map $0 \rightarr
     \end{enumerate}
 \end{proposition}
 \begin{proof}
-    Notice that the isomorphisms between $M'$ and $M''$ may be assumed as identity maps without loss of generality. To prove 3 $\Rightarrow$ 1, 2, think of the below diagram with isomorphism $h$.
+    The vertical isomorphisms at the two ends can be taken to be identities. For $3\Rightarrow 1,2$, consider the diagram below with isomorphism $h$.
     \begin{center}
         \begin{tikzcd}
             0 \arrow[r]& M' \arrow[d, "\id"] \arrow[r, "f"]& M \arrow[d, "h"]\arrow[r, "g"]& M'' \arrow[d, "\id"]\arrow[r]& 0\\
@@ -462,7 +482,7 @@ There are some further results on projective modules that employ similar approac
             && B \arrow[r, "p"] & C \arrow[r] & 0
         \end{tikzcd}
     \end{center}
-    Because $h \circ \pi$ maps $F\to C$ and free modules are projective, there exist a map $\alpha: F\to B$ which makes $p \circ \alpha = h \circ \pi$, and thus we obtain $p \circ (\alpha \circ \iota) = h$, with $\alpha \circ\iota$ the desired map.
+    Because $h \circ \pi$ maps $F\to C$ and free modules are projective, there exists a map $\alpha: F\to B$ such that $p \circ \alpha = h \circ \pi$, and thus we obtain $p \circ (\alpha \circ \iota) = h$, with $\alpha \circ\iota$ the desired map.
 \end{proof}
 \begin{corollary}
     If $A\subset B$ is a submodule and $B/A$ is projective, then $A$ has a complement, i.e., $B = A\oplus C$ for some $C$.
@@ -478,7 +498,7 @@ The below theorem states the relation between free modules and projective module
 \begin{proof}
     $\Rightarrow$) There is a free module $F$ and surjective map $\pi: F\to P$. Then $0 \to \Ker\pi \to F \xrightarrow{\pi} P \to 0$ splits, so $F \cong P \oplus \Ker\pi$.
 
-    $\Leftarrow$) The proof is essentially same to the proof done before.
+    $\Leftarrow$) The proof is essentially the same as the preceding proof.
 \end{proof}
 \begin{corollary}
     There are some corollaries that follow.
@@ -514,7 +534,7 @@ As shown for projective modules in \cref{prop:projhom}, it is also true that inj
 \end{proof}
 
 \begin{proposition}
-    Every direct summand of an injective modules is injective.
+    Every direct summand of an injective module is injective.
 \end{proposition}
 \begin{proof}
     Suppose $E_1\oplus E_2$ is injective. Then homomorphism $f: A' \to E_1$ may be extended to $\iota_1\circ f: A' \to E_1\oplus E_2$, and injectivity of $E_1\oplus E_2$ induces map $g: A \to E_1 \oplus E_2$, which can be restricted to $\pi_1 \circ g: A \to E_1$.
@@ -526,11 +546,11 @@ As shown for projective modules in \cref{prop:projhom}, it is also true that inj
 \begin{proof}
     The $\Rightarrow$ direction is trivial. We only need to prove the $\Leftarrow$ direction. For injective map $i: A \to B$ and homomorphism $f: A \to E$ for a module $E$ that satisfies the condition, think of the set of all `intermediate' extensions, i.e., $S = \{(A', g') \,|\, A\subset A'\subset B, g'|_A = f\}$, and define partial order in $S$ as extension. Zorn's lemma's conditions can be verified, and therefore there exists a maximal element $(A_0, g_0) \in S$.
     
-    Suppose $A_0 \neq B$. We want to provide an extension $g_1$ of $g$ to induce contradiction. Select any $b \in B \setminus A_0$. Then $I = \{r\in R \,|\, rb\in A_0\}$ is an ideal of $R$ and there exists a map $h: I \to E$ such that $h: r \mapsto g_0(rb)$. Due to the hypothesis, $h$ may be extended to $h^*: R \to E$ such that $h^*|_I = h$. We now define $g_1: A_0 + \langle b \rangle \to E$ as $g_1: a+rb \mapsto g_0(a)+h^*(r)$. This map is well defined (it was constructed to be so) and extends $g_0$, so the proof is complete.
+    Suppose $A_0 \neq B$. We want to provide an extension $g_1$ of $g_0$ to obtain a contradiction. Select any $b \in B \setminus A_0$. Then $I = \{r\in R \,|\, rb\in A_0\}$ is a left ideal of $R$ and there exists a map $h: I \to E$ such that $h: r \mapsto g_0(rb)$. Due to the hypothesis, $h$ may be extended to $h^*: R \to E$ such that $h^*|_I = h$. We now define $g_1: A_0 + \langle b \rangle \to E$ as $g_1: a+rb \mapsto g_0(a)+h^*(r)$. This map is well defined (it was constructed to be so) and extends $g_0$, so the proof is complete.
 \end{proof}
 
 \begin{definition}
-    For an integral domain $R$, and $R$-module $M$, and element $m\in M$ is \textit{divisible by $r \in R$} if there exists a $m' \in M$ such that $m = rm'$. $M$ is \textit{divisible} if every $m \in M$ is divisible by any nonzero element in $R$.
+    For an integral domain $R$ and an $R$-module $M$, an element $m\in M$ is \textit{divisible by $r \in R$} if there exists a $m' \in M$ such that $m = rm'$. $M$ is \textit{divisible} if every $m \in M$ is divisible by any nonzero element in $R$.
 \end{definition}
 
 \begin{lemma}
@@ -577,7 +597,7 @@ Next, we proceed to prove a generalized version of this corollary. Before that t
     For a divisible abelian group $D$ and ring $R$, $\Hom_\bbZ(R, D)$ is an injective $R$-module.
 \end{lemma}
 \begin{proof}
-    Recall that $\Hom_\bbZ(R, D)$ has a $R$-module structure given by $(af)(r) = f(ra)$. Using Baer Criterion we consider an ideal $I$ of $R$ and $R$-module homomorphism $f: I \to \Hom_\bbZ(R, D)$. Notice that this map composed with the evaluation at $1_R$, induces a map $\phi: I \to D$ which is a $\bbZ$-module homomorphism. Because divisibility and injectivity are equivalent in modules over PIDs, especially abelian groups, $\phi$ extends to $\psi: R \to D$. Now we recover the map $g: R \to \Hom_\bbZ(R, D)$ from $\psi$ by constructing $[g(r)](s)=\psi(sr)$. It is easily verified that $g$ is a valid extension of $f$.
+    Recall that $\Hom_\bbZ(R, D)$ has an $R$-module structure given by $(af)(r) = f(ra)$. Using Baer's criterion, we consider a left ideal $I$ of $R$ and an $R$-module homomorphism $f: I \to \Hom_\bbZ(R, D)$. Notice that this map composed with the evaluation at $1_R$, induces a map $\phi: I \to D$ which is a $\bbZ$-module homomorphism. Because divisibility and injectivity are equivalent in modules over PIDs, especially abelian groups, $\phi$ extends to $\psi: R \to D$. Now we recover the map $g: R \to \Hom_\bbZ(R, D)$ from $\psi$ by constructing $[g(r)](s)=\psi(sr)$. It is easily verified that $g$ is a valid extension of $f$.
 \end{proof}
 
 The proof of the theorem below is rather simple given the results we have obtained hitherto. 
@@ -585,7 +605,7 @@ The proof of the theorem below is rather simple given the results we have obtain
     Every $R$-module $M$ can be embedded in an injective $R$-module.
 \end{theorem}
 \begin{proof}
-    $M$ is embedded in $\Hom_\bbZ(R, M)$ by the mapping $m \mapsto (r \mapsto rm)$. Now we need only concern the $Z$-module structure of $M$, which enables us to embedded $M$ inside a divisible abelian group, say $D$. $\Hom_\bbZ(R, M)$ is obviously embedded in $\Hom_\bbZ(R, D)$, which is an injective $R$-module.
+    $M$ is embedded in $\Hom_\bbZ(R, M)$ by the mapping $m \mapsto (r \mapsto rm)$. Now we need only consider the $\bbZ$-module structure of $M$, which allows us to embed $M$ in a divisible abelian group, say $D$. $\Hom_\bbZ(R, M)$ is obviously embedded in $\Hom_\bbZ(R, D)$, which is an injective $R$-module.
 \end{proof}
 
 We finally return to the proposition we initially claimed.
@@ -614,13 +634,823 @@ We finally return to the proposition we initially claimed.
     For finite rank free module $E$, $E \cong E^{\vee\vee}$ and $x \mapsto (f \mapsto \langle x, f\rangle)$ gives an isomorphism. ($\langle x, f\rangle = f(x)$)
 \end{corollary}
 
-Note that for infinite rank free modules, $E \to E^{\vee\vee}$ is an injection but is not an isomorphism.
+For an infinite-dimensional vector space $E$, the evaluation map $E\to E^{\vee\vee}$ is injective but not surjective.
 
 \begin{theorem}
     If $U, V, W$ are finite-rank free modules, with $0 \to W \to V \to U \to 0$ exact, then $0 \to U^\vee \to V^\vee \to W^\vee \to 0$ is exact. 
 \end{theorem}
 \begin{proof}
     $U$ is free and hence projective. Thus the original sequence splits and the dual sequence has the dual splitting identities.
+\end{proof}
+
+\subsection{Modules over PIDs}
+\begin{theorem}
+    If $R$ is PID and $F$ a finitely generated free $R$-module, then any submodule $M$ of $F$ is free and $\dim M \leq \dim F$.
+\end{theorem}
+\begin{proof}
+    Let $\{x_1, \cdots x_n \}$ be a basis of $F$. We claim that $M_r = (x_1, \cdots x_r) \cap M$ is free of $\dim M_r \leq r$ for every $r = 1, \cdots ,n$. Because $R$ is PID, $M_1 = (a_1x_1)$ for some $a_1 \in R$, and is free of dimension 0 or 1. To apply induction, assume $M_{r}$ is free with dimension $\dim M_r \leq r$, and define the ideal $\underbar{a} = \{a\in R \,|\, \sum_{i=1}^r b_i x_i + ax_{r+1}\in M_{r+1} \text{ for some } b_1,\cdots b_r\in R\}$. Since $R$ is a PID, $\underbar{a}$ is either $0$ or $\underbar{a} = (a_{r+1})$ for some $0 \neq a_{r+1} \in R$. In the latter case, taking the $w = \sum_{i=1}^r b_i x_i + a_{r+1}x_{r+1} \in M_{r+1}$ for appropriate choices of $b_1\cdots b_r$, it can be shown that $w$, adjoined with the basis of $M_r$ constitutes a basis of $M_{r+1}$. Either case, $\dim M_{r+1} \leq r+1$. By induction, $M_n=M$ is free of dimension $\dim M \leq n=\dim F$.
+\end{proof}
+
+\begin{corollary}
+    If $R$ is a PID and $E$ is a finitely generated $R$-module, then every submodule $E' \subset E$ is finitely generated.
+\end{corollary}
+\begin{proof}
+    $E$ can be thought of a quotient of a finite dimensional free module $F$ and projection $p: F \to E$. $p^{-1}(E')$ is a submodule of $F$ and is therefore free with finite basis $x_1 \cdots x_n$, and $p(x_1) \cdots p(x_n)$ generate $E'$.
+\end{proof}
+
+Recall the structure theorem of finitely generated abelian groups. If abelian group $G$ is finitely generated, it has the structure $G \cong (\bigoplus \bbZ) \oplus \left(\bbZ / (p_1^{\nu_1}) \oplus \cdots \oplus \bbZ/(p_n^{\nu_n})\right)$ for primes $p_1 \cdots p_n$ and $\nu_1 \cdots \nu_n \geq 1$. This subsection is devoted to proving a similar theorem that holds for finitely generated modules over PIDs.
+
+\begin{lemma}
+    If $R$ is PID, finitely generated torsion-free $R$-modules are free. 
+\end{lemma}
+\begin{proof}
+    Suppose $M$ is a torsion-free $R$-module with a finite generating set $Y = \{y_1, \cdots, y_n\}$. Take a maximal linearly independent set $V = \{v_1, \cdots v_k\}\subset Y$. For each $y_i \in Y \setminus V$, there exists $a_i \neq 0$ and $b_1 \cdots b_k$ in $R$ such that $a_iy_i + \sum b_j v_j = 0$. Letting $a = \prod a_i$ for $i$s such that $y_i \notin V$, $aM \subset (v_1, \cdots v_k)$ which is free. $a$ is nonzero because $R$ is an integral domain, and because $M$ is torsion-free, the map $M \to aM$ is an isomorphism, and thus $M$ is free.
+\end{proof}
+
+\begin{lemma}
+    (For general modules), let $E$ and $E'$ be modules and the map $f: E \to E'$ surjective. If $E'$ is free, then there exists a free submodule in $F \subset E$ such that $E = F \oplus \Ker f$.
+\end{lemma}
+\begin{proof}
+    Let $\{x_1', \cdots, x_n'\}$ be a basis of $E'$. Choose one element in $E$ per preimage $x_i = f^{-1}(x_i')$. Then it is straightforwardly verified that $F = (x_1, \cdots x_n) \in E$ is free and $E = F \oplus \Ker f$.
+\end{proof}
+
+\begin{theorem}
+    If $R$ is PID and $R$-module $E$ is finitely generated with torsion submodule $E_\tor$, then $E/E_\tor$ is free and there exists a free submodule $F \subset E$ such that $E = E_\tor \oplus F$.
+\end{theorem}
+\begin{proof}
+    Verify that $E/E_\tor$ is torsion-free, then the two conclusions follow from the two lemmas above.
+\end{proof}
+Now only the classification of finitely generated torsion modules over PIDs remains to be done, and we define some useful notation beforehand. Recall that PIDs are UFDs, so factorization properties hold nicely.
+\begin{definition}
+    For module $M$ over a PID $R$, \textit{exponent} of an element $e \in M$ is a least(up to division) element $a \in R$ such that $ae=0$. The exponent of the module $M$ is a least element $a$ such that $aM = 0$. Exponents are unique up to multiplication by a unit. For $a \in R$ we define $E_a = \{x\in E\,|\, ax=0\}$ and for prime element $p \in R$, we define $E(p) = \{x \in E \, |\, p^rx = 0 \text{ for some } r \geq 1\}$. Elements $x_1, \cdots, x_n$ of a torsion module $M$ are said to be \textit{independent} if $a_1x_1 + \cdots + a_nx_n = 0$ implies $a_ix_i = 0$ for $i = 1, \cdots, n$.
+\end{definition}
+
+\begin{lemma}
+    Let $R$ be a PID and $E$ a torsion module with exponent $p^r$ for some prime $p$ and $r\geq 1$. There is an element $x_1\in E$ of period $p^r$. Set $\bar E=E/(x_1)$. If $\bar y_1,\ldots,\bar y_m$ are independent in $\bar E$, then they have lifts $y_1,\ldots,y_m$ with the same respective periods, and $x_1,y_1,\ldots,y_m$ are independent.
+\end{lemma}
+\begin{proof}
+    Choose $x_1$ with $p^{r-1}x_1\ne 0$. If $\bar y_i$ has period $p^s$ and $y$ is any lift, then $p^s y=cx_1$ for some $c\in R$. Since $p^r y=0$, we have $p^{r-s}cx_1=0$, so $p^s$ divides $c$. The lift $y_i=y-(c/p^s)x_1$ is killed by $p^s$ and has period $p^s$ because $\bar y_i$ does. In a relation among $x_1,y_1,\ldots,y_m$, reduction modulo $(x_1)$ forces each coefficient of $y_i$ to be divisible by its period. The corresponding terms vanish, and the term involving $x_1$ vanishes as well.
+\end{proof}
+
+\begin{theorem}
+    If $R$ is PID and $E$ is a finitely generated torsion $R$-module, then $E = \bigoplus_p E(p)$ for primes $p$. Also, $E(p) \cong R/(p^{\nu_1}) \oplus \cdots \oplus R/(p^{\nu_m})$ for some sequence $\nu_1 \leq \cdots \leq \nu_m$ and this sequence is unique.
+\end{theorem}
+\begin{proof}
+    Since $E$ is finitely generated and torsion, the product of nonzero annihilators of its generators is a nonzero annihilator of $E$. Let $a=bc$ be an exponent of $E$ with $(b,c)=1$, and take $x,y\in R$ with $bx+cy=1$. For $v\in E$, we have $v=bxv+cyv$, with $bxv\in E_c$ and $cyv\in E_b$, since $bcv=0$. Also $E_b\cap E_c=0$ by the same Bézout identity. Thus $E=E_b\oplus E_c$. Applying this repeatedly to the prime powers in $a$ gives $E=\bigoplus_p E(p)$.
+
+    Now suppose $E=E(p)$. We induct on $\dim_{R/(p)} E_p$, which is finite since $E_p$ is a submodule of a finitely generated module over a PID. If $E_p=0$, then $E=0$. Otherwise choose $x_1$ with period equal to the exponent of $E$, and set $\bar E=E/(x_1)$. By the preceding lemma, $E_p\to\bar E_p$ is surjective, with one-dimensional kernel generated by $p^{r-1}x_1$ if $x_1$ has period $p^r$. The induction hypothesis decomposes $\bar E$ as a direct sum of cyclic modules. Lift their generators by the lemma. These lifts together with $x_1$ generate $E$ and are independent, giving the desired decomposition.
+
+    For uniqueness, $\dim_{R/(p)}(p^{j-1}E/p^jE)$ is the number of summands $R/(p^{\nu_i})$ with $\nu_i\ge j$. These numbers determine the sequence of exponents.
+\end{proof}
+
+\begin{theorem}
+    Let $R$ a PID and $F$ a free $R$-module with finitely generated submodule $M \subset F$. Then there exists a basis $\{e_1, \cdots e_n, \cdots \}$ of $F$ and elements $a_1 \,|\, a_2 \,|\, \cdots \,|\, a_n \in R$ such that $\{a_1e_1, \cdots, a_ne_n\}$ is a basis of $M$. The ideals $(a_1), \cdots, (a_n)$ are uniquely determined by these conditions.
+\end{theorem}
+\begin{proof}
+    It is enough to treat finite-rank $F$. A finite generating set of $M$ has finite support in a basis of $F$, so $M$ lies in a finite-rank free direct summand. A basis of that summand can then be extended to one of $F$.
+
+    If $M=0$, there is nothing to prove. Otherwise choose a maximal element $\lambda_1(M)=(a_1)$ among the ideals $\lambda(M)$ for $\lambda\in\Hom_R(F,R)$, using the ascending chain condition. Choose $x_1\in M$ with $\lambda_1(x_1)=a_1\ne0$. For any $g\in\Hom_R(F,R)$, Bézout's identity gives a linear combination of $\lambda_1$ and $g$ whose value on $x_1$ generates $(a_1,g(x_1))$. Maximality therefore gives $g(x_1)\in(a_1)$. Applying this to the coordinate projections gives $x_1=a_1e_1$ for some $e_1\in F$. Then $\lambda_1(e_1)=1$, so $F=Re_1\oplus\Ker\lambda_1$ and $M=Rx_1\oplus(\Ker\lambda_1\cap M)$.
+
+    Apply induction to the inclusion $\Ker\lambda_1\cap M\subseteq\Ker\lambda_1$. If $h$ is any functional on $\Ker\lambda_1$, extend it by $h(e_1)=0$. The ideal $(\lambda_1+h)(M)$ contains $(a_1)$ because $(\lambda_1+h)(x_1)=a_1$. By maximality it equals $(a_1)$, so $h(\Ker\lambda_1\cap M)\subseteq(a_1)$. In particular, the first coefficient $a_2$ in the inductive step is divisible by $a_1$.
+
+    For uniqueness, $n$ is the rank of $M$, and the torsion submodule of $F/M$ is $\bigoplus_{i=1}^nR/(a_i)$. For each prime $p$, the preceding theorem determines the positive exponents of $p$ in the $a_i$. Since $a_i\mid a_{i+1}$, prefixing zeros gives the full sequence of exponents through $i=n$. This determines the ideals $(a_i)$.
+\end{proof}
+
+\subsection{Snake Lemma}
+\begin{lemma}[Snake Lemma]
+    Consider the following commutative diagram of modules (or generally, objects in abelian categories),
+    \begin{center}
+        \begin{tikzcd}
+            & M'\arrow[r, "f_M"]\arrow[d, "d'"] & M\arrow[r, "g_M"]\arrow[d, "d"] & M''\arrow[r]\arrow[d, "d''"] & 0\\
+            0 \arrow[r] & N'\arrow[r, "f_N"] & N\arrow[r, "g_N"] & N'' &
+        \end{tikzcd}
+    \end{center}
+    where the top and bottom rows are exact sequences each. Then there exists a natural homomorphism $\delta: \Ker d'' \to \Coker d'$ called the \textit{connecting homomorphism} such that the following sequence
+    \begin{align*}
+    \Ker d' \xrightarrow{f_M} &\Ker d \xrightarrow{g_M} \Ker d''\\
+    &\xrightarrow{\delta} \Coker d' \xrightarrow{f_N} \Coker d \xrightarrow{g_N} \Coker{d''}
+    \end{align*}
+    is exact.
+\end{lemma}
+
+The proof of this lemma consists of a series of diagram chases. We only provide a partial proof of the existence of $\delta$. We leave the well-definedness of the restricted maps and exactness to the reader.
+
+\begin{proof}
+    \textbf{Construction of $\delta$}. For $x'' \in \Ker d''$, there exists a $x \in M$ such that $g_M(x) = x''$, and $(d''\cdot g_M)(x) = (g_N \cdot d)(x) = 0$, $d(x) \in \Ker g_N=\Im f_N$ and there exists a $y' \in N'$ such that $d(x) = f_N(y')$. Map $x'' \mapsto \bar{y'}$.
+
+    \textbf{Well-definedness of $\delta$}. For two possible $y_1', y_2'$, $f_N(y_1') = d(x_1), f_N(y_2') = d(x_2)$ for two $x_1, x_2 \in M$. Then $g_M(x_1-x_2) = x''-x''=0$, so $x_1-x_2 \in \Ker g_M = \Im f_M$. There exists a $x' \in M'$ such that $f_M(x') = x_1-x_2$. Because $f_N$ is injective, $y_1'-y_2'=d'(x') \in \Im d'$. $\delta$ is well defined.
+\end{proof}
+
+\subsection{Direct Limits and Inverse Limits}
+Direct limits and inverse limits are instances of categorical colimits and limits respectively. They may be used to formulate infinite objects out of finite simpler stages.
+\begin{definition}
+    Let $I$ be a directed partially ordered index set, and let $M_i$ be a module for each $i \in I$. If, for every $i \leq j$, there exists a homomorphism $f^i_j: M_i \to M_j$ such that $f^i_i = \id_{M_i}$ and $f^j_k \circ f^i_j = f^i_k$ whenever $i \leq j \leq k$, $M_i$s and $f^i_j$ constitute a \textit{directed system}. A module $M$ with homomorphisms $f_i: M_i \to M$ is a \textit{direct limit} if it satisfies $f_i = f_j \circ f^i_j$ for every $i \leq j$, and for every module $N$ with homomorphism $g_i: M_i \to N$ satisfying similar properties, there exists a unique homomorphism $g: M \to N$ such that $g_i = g\circ f_i$ for each $i \in I$. This is the familiar universal property of a colimit. Direct limits are denoted $M = \varinjlim M_i$ and are unique up to isomorphism.
+\end{definition}
+
+\begin{theorem}
+    Direct limits exist, and one construction is $M = \bigoplus M_i / \langle  \iota_i(x) -\iota_j(f^i_j(x)) \rangle$
+\end{theorem}
+\begin{proof}
+    The universal property may be shown easily.
+\end{proof}
+
+We may denote $[i, x] \in \varinjlim M_i$ as $f_i(x)$. An alternative formulation of the direct limit is constructed of equivalence classes of $[i, x]$. We may `push' representatives forward as $[i, x] = [j, f^i_j(x)]$, and thus every element in $M$ may be expressed in the form $[i, x]$ for some $i$ and $x$.
+
+\begin{proposition}
+    If $[i, x] = 0$, then $f^i_j(x) = 0$ for some $i \leq j$. Also, $[i, x] = [j, y]$ if and only if $f^i_k(x) = f^j_k(y)$ for some $i, j \leq k$.
+\end{proposition}
+\begin{proof}
+    If $x\in M_i$ and $[i,x]=0$, then $\iota_i(x)=\sum_{t=1}^n\bigl(\iota_{i_t}(y_t)-\iota_{j_t}(f^{i_t}_{j_t}(y_t))\bigr)$ for some finite collection of indices and elements $y_t$. Choose a common upper bound $k$ of $i$ and all $i_t,j_t$. Applying the map $\Phi_k:\bigoplus_{l\leq k}M_l\to M_k$ induced by the transition maps gives $f^i_k(x)=0$. If $[i,x]=[j,y]$, push both to a common stage $k'$ to get $[k',f^i_{k'}(x)-f^j_{k'}(y)]=0$ and apply the first argument. The converse follows by passing to the common stage.
+\end{proof}
+
+An example of the direct limit is the stalk of a sheaf. 
+
+\begin{definition}
+    Let $X$ be a topological space, and $\CalF$ mapping each open set of $X$ to an abelian group. If for every open sets $V \subset u$ of $X$ there exists a group homomorphism $\rho_{uv}: \CalF(u) \to \CalF(v)$ such that $\rho_{uu} = \id$ and $\rho_{vw}\rho_{uv} = \rho_{uw}$ for every $w \subset v \subset u$, $\CalF$, together with the $\rho_{uv}$ is called a \textit{presheaf of abelian groups}. The map $\rho_{uv}$ is sometimes denoted as a restriction $f \mapsto f|_v$.
+\end{definition}
+
+\begin{definition}
+    The \textit{stalk} of $x \in X$ is defined as $\CalF_x = \varinjlim_{x\in U} \CalF(U)$.
+\end{definition}
+
+Recalling the proposition above, notice that $[u,f]=[v,g]$ in $\CalF_x$ if and only if $f|_w=g|_w$ for some open neighborhood $w$ of $x$ with $w\subseteq u\cap v$.
+
+\begin{proposition}
+    If $0 \to A_i \xrightarrow{f_i} B_i \xrightarrow{g_i} C_i \to 0$ is exact for each $i \in I$ and $f_i$, $g_i$ commute with transition homomorphisms $\alpha^i_j, \beta^i_j, \gamma^i_j$, then $f: \varinjlim A \to \varinjlim B$ and $g: \varinjlim B \to \varinjlim C$ are well defined and $0 \to \varinjlim A \xrightarrow{f} \varinjlim B \xrightarrow{g} \varinjlim C \to 0$ is exact.
+\end{proposition}
+\begin{proof}
+    Define $f([i, a]) = [i, f_i(a)]$. Well definedness is easily verified. Suppose $f([i, a]) = 0$, then $[i, f_i(a)] = 0$, $\beta^i_j(f_i(a)) = f_j(\alpha^i_j(a)) = 0$ for some $i \leq j$, so $\alpha^i_j(a)=0$, thus $[i, a] = 0$ and $f$ is injective. Arguments for the rest of the proposition are similar and routine.
+\end{proof}
+
+The inverse limit, which is a categorical limit, is the categorical dual of the direct limit, and possesses slightly different properties.
+
+\begin{definition}
+    Let $I$ be a directed partially ordered index set and $M_i$ be $R$-modules. There exists a homomorphism $f^i_j: M_j \to M_i$ for each $i \leq j$ such that $f^i_i = \id_{M_i}$ and $f^i_j\circ f^j_k=f^i_k$ for $i\le j\le k$. Then the $M_i$ and $f^i_j$ form an \textit{inverse system of modules}. If $M$ is a $R$-module and homomorphisms $p_i: M \to M_i$ satisfy the conditions dual to the direct limit, then $M$, together with the $p_i$ is called an \textit{inverse limit} and is denoted $M = \varprojlim M_i$.
+\end{definition}
+
+\begin{theorem}
+    Inverse limits exist in the category of modules, one construction is $$M = \{(x_i) \in \prod M_i \,|\, f^i_j(x_j) = x_i,\, \forall i \leq j \}$$
+\end{theorem}
+\begin{proof}
+    Ask a toddler on the street.
+\end{proof}
+
+$p$-adic integers form an inverse limit where $M_n = \bbZ / p^n \bbZ$ for $n \in \bbN$. The formal power series of $R$, denoted $R[[T]]$ is an inverse limit where $M_n = R[T] / (T^n)$. The inverse limit is not exact, but only left exact.
+
+\begin{proposition}
+    Let $0 \to A_i \xrightarrow{f_i} B_i \xrightarrow{g_i} C_i \to 0$ be exact sequences for the index set $I$, with the $f_i, g_i$ commuting with transition maps. Then $f: \varprojlim A_i \to \varprojlim B_i$ and $g: \varprojlim B_i \to \varprojlim C_i$ are well defined, with $0 \to \varprojlim A_i \xrightarrow{f} \varprojlim B_i \xrightarrow{g} \varprojlim C_i$ exact.
+\end{proposition}
+The proof is trivial and omitted. To better understand the context of what follows, we must investigate the failure point of exactness for inverse limits. Suppose we aim to prove that $g$ is surjective. For $(c_i) \in \varprojlim C_i$, we may select preimages $b_i \in g_i^{-1}(c_i)$ for each $i \in I$. The problem is making them an element of $\varprojlim B_i$ altogether. There exists a gap, because for $i\geq j$, $\beta^i_j(b_i) - b_j$, which we hope to make zero, lies in $\Ker g_j=\Im f_j$. Can we modify $b_i$ by an element of $\Ker g_i=\Im f_i$ to make the difference zero? This is not guaranteed in general, because the map $A_i \to A_j$ may not be `surjective enough' to contain a suitable preimage for the correction. The condition presented below addresses this gap.
+
+\begin{definition}
+    An inverse system $(A_n, u_{m, n})$ satisfies the \textit{Mittag-Leffler condition} if for each $n$, there exists a $N \geq n$ such that $u_{m, n}(A_m) = u_{N, n}(A_N)$ for every $m \geq N$.
+\end{definition}
+
+\begin{lemma}
+    If $(F_n, u_{m, n})$ is an inverse system of nonempty sets satisfying the Mittag-Leffler condition with $I=\bbN$, then $\varprojlim F_n \ne \emptyset$.
+\end{lemma}
+\begin{proof}
+    Take $S_n = \bigcap_{m \geq n} u_{m, n}(F_m)$. Then $S_n \neq \emptyset$ because of the Mittag-Leffler condition. Moreover, the restriction map $u_{n+1, n}: S_{n+1} \to S_{n}$ is surjective. This is because for any $x_n \in S_n$, there exists a sufficiently large $m$ such that $u_{m, n}$ and $u_{m, n+1}$ are both stabilized. Choose $x_m \in F_m$ such that $u_{m, n}(x_m) = x_n$, then $u_{m, n+1}(x_m) = x_{n+1}$ is a preimage of $x_n$. Now choose $x_1 \in S_1$ and we may construct the sequence.
+\end{proof}
+
+\begin{proposition}
+    Let $0 \to A_i \xrightarrow{f_i} B_i \xrightarrow{g_i} C_i \to 0$ be exact sequences for the index set $I$, with the $f_i, g_i$ commuting with transition maps. If $I=\bbN$ and $(A_n)$ satisfies the Mittag-Leffler condition, then $0 \to \varprojlim A_i \xrightarrow{f} \varprojlim B_i \xrightarrow{g} \varprojlim C_i \to 0$ is exact.
+\end{proposition}
+\begin{proof}[Sketch of proof]
+    Set $F_n=g_n^{-1}(c_n)$. The sets $F_n$, with the transition maps $\beta^m_n$ restricted to $F_m$, form an inverse system. Each $F_n$ is of the form $F_n = b_n^0 + f_n(A_n)$ for some choice of $b_n^0 \in F_n$. Since $(A_n)$ satisfies the Mittag-Leffler condition, so does $(F_n)$. An element $(b_n)\in\varprojlim F_n$ gives a preimage of $(c_n)$.
+\end{proof}
+
+\section{The Tensor Product}
+\subsection{The Tensor Product}
+The tensor product is one of the natural ways to put together two modules to construct a new module. $R$ is thought of as commutative in this section, i.e., left $R$-modules and right $R$-modules coincide.
+\begin{definition}
+    Let $M, N$ be $R$-modules. Let $F$ be the free abelian group over $M \times N$, and $Q$ the subgroup of $F$ generated as $$Q = \langle (m_1 + m_2, n) - (m_1, n) - (m_2, n), (m, n_1 + n_2) - (m, n_1) - (m, n_2), (rm, n) - (m, rn)\rangle$$. Then the \textit{tensor product} of $M$ and $N$ is defined as $M \otimes_R N = F / Q$. The image of $(m, n)$ in $M \otimes_R N$ is denoted $m \otimes n$. We omit the subscript when there is no ambiguity.
+\end{definition}
+The first two types of generators of $Q$ make the canonical map $(m,n)\mapsto m\otimes n$ additive in each variable. The last relation identifies $(rm)\otimes n$ with $m\otimes(rn)$, and these formulas give the $R$-module action $r(m\otimes n)=(rm)\otimes n=m\otimes(rn)$. Every element of $M\otimes_R N$ is a finite sum of pure tensors. The tensor product is characterized by the following universal property.
+
+\begin{theorem}
+    Let $M,N,L$ be $R$-modules and $f:M\times N\to L$ an $R$-bilinear map. Then there exists a unique $R$-linear map $f':M\otimes_R N\to L$ such that $f=f'\circ\pi$, where $\pi:M\times N\to M\otimes_R N$ is the canonical bilinear map.
+\end{theorem}
+\begin{proof}
+    Since $F$ is free abelian on $M\times N$, there is a unique group homomorphism $F\to L$ sending $(m,n)$ to $f(m,n)$. Bilinearity makes each generator of $Q$ map to zero. Hence the homomorphism descends to $F/Q$, and the scalar action on pure tensors makes the resulting map $R$-linear.
+\end{proof}
+
+Note that unlike in direct products, where $(m_1, n_1) = (m_2, n_2)$ implies $m_1=m_2$ and $n_1 = n_2$, $m_1 \otimes n_1 = m_2 \otimes n_2$ does not imply $m_1 = m_2$ and $n_1 = n_2$. For example, take $\bbZ/2\bbZ \otimes_\bbZ \bbQ$. The tensor product is the zero module because for every generator,  $(1, q) = (1, 2(q/2)) = (2, q/2) = (0, q/2) = 0$. Now we list some basic properties of the tensor product. They are proved by applying the universal property of the tensor product one or several times.
+
+\begin{proposition}
+    $(M_1 \otimes M_2) \otimes M_3 \cong M_1 \otimes (M_2 \otimes M_3)$ and $M_1 \otimes M_2 = M_2 \otimes M_1$.
+\end{proposition}
+
+\begin{proposition}
+    Homomorphisms $f: M_1 \to M_2$ and $g: N_1 \to N_2$ induce $f\otimes g: M_1\otimes N_1 \to M_2\otimes N_2$. 
+\end{proposition}
+\begin{proposition}
+    For $M = \bigoplus M_i$, $M\otimes N \cong \bigoplus (M_i \otimes N)$.
+\end{proposition}
+
+\begin{proposition}
+    If $E$ is a free $R$-module with basis $\{v_i\}$, every element of $M \otimes E$ has a unique expression $\sum m_i \otimes v_i$ for each $m_i \in M$. In other words, $M \otimes E \cong \bigoplus M$.
+\end{proposition}
+\begin{proof}
+    $M \otimes E \cong \bigoplus (M \otimes Rv_i)$. We can show $M \otimes Rv_i \cong M$ by the universal property applied on the map $(m, rv_i) \mapsto rm$ and the induced map may be shown to be an isomorphism.
+\end{proof}
+
+\begin{corollary}
+    Let $M, N$ be free $R$-modules with bases $\{v_i\}$ and $\{w_i\}$. Then $M\otimes N$ is a free $R$-module with basis $\{v_i \otimes w_j\}$.
+\end{corollary}
+
+\begin{proposition}
+    Let $E$ and $F$ be finite-rank free $R$-modules. Then $\End(E) \otimes \End(F) \cong \End(E \otimes F)$ via the mapping $f \otimes g \mapsto (m\otimes n \mapsto f(m) \otimes g(n))$
+\end{proposition}
+\begin{proof}
+    This is done by using $\End(E) \cong E^{\dim E}$.
+\end{proof}
+
+Tensor products are right exact. A counterexample for exactness is tensoring $0 \to \bbZ \xrightarrow{\times 2}\bbZ \to \bbZ/2\bbZ \to 0$ with $\bbZ/2\bbZ$. Note that tensor products do preserve split exactness.
+\begin{proposition}
+    For exact sequence $E' \xrightarrow{\phi} E \xrightarrow{\psi} E'' \to 0$, $F\otimes E' \xrightarrow{1 \otimes \phi} F \otimes E \xrightarrow{1 \otimes \psi} F \otimes E'' \to 0$ is exact.
+\end{proposition}
+\begin{proof}
+    Write $Q=(F\otimes E)/\Im(1\otimes\phi)$. Since $\psi\circ\phi=0$, the map $1\otimes\psi$ descends to $Q\to F\otimes E''$, sending $\overline{y\otimes x}$ to $y\otimes\psi(x)$. Conversely, $(y,\psi(x))\mapsto\overline{y\otimes x}$ is well defined because $\Ker\psi=\Im\phi$. It is bilinear and hence induces $F\otimes E''\to Q$. The two maps are inverse on pure tensors, proving exactness.
+\end{proof}
+
+\subsection{Flat Modules, Flatness}
+\begin{definition}
+    A module $F$ is a \textit{flat module} if $F \otimes -$ is exact. This is equivalent to $F \otimes -$ preserving injectivity because the tensor product is right exact by itself.
+\end{definition}
+
+$R$ is a flat $R$-module because $R \otimes M \cong M$. 
+
+\begin{proposition}
+    Direct sums and direct summands of flat modules are flat. 
+\end{proposition}
+\begin{proof}
+    Let $F = \bigoplus F_i$. If $F_i$ are flat, then for injective homomorphism $f: E' \to E$, $1 \otimes f: \bigoplus(F_i \otimes E') \to \bigoplus(F_i \otimes E)$. This is injective because for each $F_i$ the corresponding map is injective. Thus $F$ is flat. If $F$ is flat, then $1 \otimes f: F \otimes E' \to F \otimes E$ is injective, and so is the restriction $F_i \otimes E' \to F_i \otimes E$. Thus each $F_i$ is flat.
+\end{proof}
+
+\begin{corollary}
+    Projective modules are flat because they are direct summands of free modules.
+\end{corollary}
+
+\begin{proposition}
+    If $S$ is a multiplicative subset of $R$, then for $R$-module $M$, $S^{-1}R\otimes M \cong S^{-1}M$.
+\end{proposition}
+\begin{proof}
+    Use the universal property on the map $S^{-1}R\times M \to S^{-1}M$, $(r/s, m) \mapsto (rm/s)$, and prove $S^{-1}M \mapsto S^{-1}R\otimes M$, $m/s \mapsto 1/s \otimes m$ is its inverse.
+\end{proof}
+
+\begin{proposition}
+    If $S$ is a multiplicative subset of $R$, then $S^{-1}R$ is flat over $R$. Equivalently, localization is exact.
+\end{proposition}
+\begin{proof}
+    For injective map $f: E' \to E$ and its localization $f': S^{-1}E' \to S^{-1}E$, suppose $f'(e/s) = f(e)/s = 0$. By definition of localization, there exists an element $u \in S$ such that $uf(e) = f(ue) = 0$. Then $ue = 0$ by injectivity of $f$, and $e/s = 0$, $f'$ is injective and $S^{-1}R$ is flat. 
+\end{proof}
+
+\begin{proposition}
+    $S^{-1}(M \otimes_R N) \cong S^{-1}M \otimes_{S^{-1}R} S^{-1}N$, i.e., Localization commutes with the tensor product.
+\end{proposition}
+\begin{proof}
+    The right hand side may be written as $(M \otimes_R S^{-1}R) \otimes_{S^{-1}R} (S^{-1}R \otimes_R N) \cong M \otimes_R (S^{-1}R \otimes_{S^{-1}R} S^{-1}R) \otimes_R N \cong M \otimes_R S^{-1}R \otimes_R N \cong S^{-1}R \otimes_R (M \otimes_R N) \cong S^{-1}(M \otimes_R N)$.
+\end{proof}
+
+\begin{proposition}
+    $F$ is flat if and only if $F_\Frakm$ is flat over $R_\Frakm$ for every maximal ideal $\Frakm$.
+\end{proposition}
+\begin{proof}
+    $\Rightarrow$) For an injective $R_\Frakm$-module homomorphism $f:E'\to E$, flatness of $F$ gives an injection $F\otimes_R E'\to F\otimes_R E$. For every $R_\Frakm$-module $M$, base change gives $F_\Frakm\otimes_{R_\Frakm}M\cong F\otimes_R M$. Thus $F_\Frakm\otimes_{R_\Frakm}E'\to F_\Frakm\otimes_{R_\Frakm}E$ is injective, and $F_\Frakm$ is flat.
+
+    $\Leftarrow$) For injective $R$-module homomorphism $f: E' \to E$, let $K = \Ker(F \otimes E' \xrightarrow{1\otimes f} F \otimes_R E)$. First we show that localization commutes with this kernel, i.e., $K_\Frakm = \Ker(F_\Frakm \otimes_{R_\Frakm} E'_\Frakm \xrightarrow{1\otimes f_\Frakm} F_\Frakm \otimes_{R_\Frakm} E_\Frakm)$. This is shown by using the exactness of localization in the exact sequence $0 \to K \to F\otimes E' \to F \otimes E$. Then it suffices to show $K = 0$ if $K_\Frakm = 0$ for every maximal ideal $\Frakm$. Suppose there exists $x \in K$ such that $x \neq 0$. Take maximal ideal $\Frakm \supset \textrm{ann}(x)$, then $x/1=0$ in $K_\Frakm$, which implies there exists a $u \in R\setminus \Frakm$ such that $ux=0$, leading to contradiction.
+\end{proof}
+
+\begin{proposition}
+    If $R$ is PID, $R$-module $F$ is flat if and only if $F$ is torsion-free.
+\end{proposition}
+
+For the remainder of this subsection, we present some results that have a homological flavor.
+
+\begin{lemma}
+    If $F$ is flat, and $0 \to N \to M \to F \to 0$ is an exact sequence, then for any $E$, $0 \to N \otimes E \to M \otimes E \to F \otimes E \to 0$ is exact.
+\end{lemma}
+\begin{proof}
+    $E$ can be seen as a quotient of a free module, $E \cong L/K$ where $L$ is free. The lemma is proved by a diagram chase on the commutative diagram below.
+    \begin{center}
+        \begin{tikzcd}
+            & & & 0\arrow[d] & \\
+            & N \otimes K \arrow[r] \arrow[d]& M\otimes K \arrow[r] \arrow[d]& F \otimes K \arrow[r] \arrow[d]& 0\\
+            0 \arrow[r] & N \otimes L \arrow[r] \arrow[d]& M\otimes L \arrow[r] \arrow[d]& F \otimes L \arrow[r] \arrow[d]& 0\\
+            & N \otimes E \arrow[r] \arrow[d]& M\otimes E \arrow[r] \arrow[d]& F \otimes E \arrow[r] \arrow[d]& 0\\
+            & 0 & 0 & 0 &
+        \end{tikzcd}
+    \end{center}
+\end{proof}
+
+\begin{proposition}
+    Suppose $0 \to F' \to F \to F'' \to 0$ is exact with $F''$ flat. Then $F'$ is flat if and only if $F$ is flat.
+\end{proposition}
+\begin{proof}
+    Suppose $f: E' \to E$ is an injective homomorphism. The proposition is proved by a diagram chase on the commutative diagram below.
+    \begin{center}
+        \begin{tikzcd}
+            0 \arrow[r] & F'\otimes E' \arrow[r]\arrow[d] & F\otimes E' \arrow[r]\arrow[d] & F''\otimes E' \arrow[r]\arrow[d] & 0\\
+            0 \arrow[r] & F'\otimes E \arrow[r] & F\otimes E \arrow[r] & F''\otimes E \arrow[r] & 0
+        \end{tikzcd}
+    \end{center}
+\end{proof}
+
+\begin{proposition}
+    For exact sequence $0 \to F^0 \to F^1 \to \cdots \to F^n \to 0$, if $F^1, \cdots F^n$ is flat, then $F^0$ is flat.
+\end{proposition}
+\begin{proof}
+    It is a useful fact that exact sequences may be decomposed into a series of short exact sequences, namely, as below
+    \begin{center}
+        \begin{tikzcd}[column sep=tiny]
+            \cdots\arrow[r] & F^{i-1}\arrow[rr]\arrow[dr] && F^{i}\arrow[rr]\arrow[dr]\tikzmark{Fi} && F^{i+1}\arrow[rr]\arrow[dr]\tikzmark{Fi1} && F^{i+2}\arrow[r] & \cdots \\
+            && K^i\arrow[dr]\arrow[ur] && K^{i+1}\arrow[dr]\arrow[ur] && K^{i+2}\arrow[dr]\arrow[ur] \\
+            & 0\arrow[ur]\tikzmark{01} && 0\arrow[ur]\tikzmark{02} && 0\arrow[ur]\tikzmark{03} && 0\tikzmark{04} & 
+        \end{tikzcd}
+
+        \begin{tikzpicture}[remember picture, overlay]
+            \draw[black, ->, rounded corners=3mm] ([shift={(-2mm,.8mm)}]pic cs:01)to[bend left=10]([shift={(-2mm, 5mm)}]pic cs:Fi)to[bend left=10]([shift={(2mm,.8mm)}]pic cs:03);
+            \draw[black, ->, rounded corners=3mm] ([shift={(-2mm,.8mm)}]pic cs:02)to[bend left=20]([shift={(-2mm, 5mm)}]pic cs:Fi1)to[bend left=10]([shift={(2mm,.8mm)}]pic cs:04);
+        \end{tikzpicture}
+    \end{center}
+    where $K^i = \Im(F^{i-1} \to F^i)$. Exactness requires $K^n = F^n$ to be flat, then $K^i$ is flat by induction on decreasing $i$. $F^0 \cong K^1$ due to exactness, and therefore $F^0$ is flat.
+\end{proof}
+
+\begin{definition}
+    A module $F$ is \textit{$E$-flat} if for every injective map $E' \to E$, $F \otimes E' \to F \otimes E$ is injective. 
+\end{definition}
+
+We present some basic properties of $E$-flatness. 
+
+\begin{proposition}
+    If $E'$ is a submodule of $E$ and $F$ is $E$-flat, then $F$ is $E'$-flat.
+\end{proposition}
+\begin{proof}
+    For every injection $E''\hookrightarrow E'$, the composite $E''\hookrightarrow E'\hookrightarrow E$ remains injective after tensoring with $F$, by $E$-flatness. Thus $F\otimes E''\to F\otimes E'$ is injective.
+\end{proof}
+
+\begin{proposition}
+    If $M = E/N$ is a quotient module of $E$ and $F$ is $E$-flat, then $F$ is $M$-flat.
+\end{proposition}
+\begin{proof}
+    Take injective map $M' \to M$. Then $M' \cong E'/N$ for some submodule $E' \subset E$. Then the proof is completed by a brief diagram chase on the following commutative diagram.
+    \begin{center}
+        \begin{tikzcd}
+            N \otimes F\arrow[d, equal]\arrow[r] & E \otimes F\arrow[r] & M \otimes F\arrow[r] & 0\\
+            N \otimes F\arrow[r] & E' \otimes F\arrow[r]\arrow[u, hook] & M' \otimes F\arrow[r]\arrow[u] & 0
+        \end{tikzcd}
+    \end{center}
+\end{proof}
+
+\begin{lemma}
+    If $F$ is $E_i$-flat for each $i$, then $F$ is $\bigoplus_i E_i$-flat.
+\end{lemma}
+\begin{proof}
+    First, we prove this for two modules $E_1$ and $E_2$. Let $E = E_1 \oplus E_2$, and the exact sequence $0 \to E_1 \to E \to E_2 \to 0$ splits, so $0 \to E_1 \otimes F \to E \otimes F \to E_2 \otimes F \to 0$ is split exact. For submodule $N \subset E$, let $N_1 = E_1 \cap N$ and $N_2 = \Im(N \to E_2)$. Verify that $0 \to N_1 \to N \to N_2 \to 0$ is exact. $E$-flatness of $F$ follows from a diagram chase on the below commutative diagram showing $N \otimes F \to E \otimes F$ is injective.
+    \begin{center}
+        \begin{tikzcd}
+            & N_1 \otimes F \arrow[d, hook] \arrow[r] & N \otimes F \arrow[d] \arrow[r] & N_2 \otimes F \arrow[r] \arrow[d, hook] & 0\\
+            0 \arrow[r] & E_1 \otimes F \arrow[r] & E \otimes F \arrow[r] & E_2 \otimes F \arrow[r] & 0
+        \end{tikzcd}
+    \end{center}
+
+    By induction, we can show that the lemma holds for finite sums. Because every element of a direct sum is an element of a submodule that is a finite sum, the lemma holds for arbitrary direct sums.
+\end{proof}
+
+\begin{proposition}
+    $R$-module $F$ is flat if and only if it is $R$-flat. 
+\end{proposition}
+\begin{proof}
+    This follows from the lemma above.
+\end{proof}
+
+The following proposition establishes a criterion for flat modules.
+\begin{proposition}
+    For an ideal $\Fraka$ of $R$, define the surjection $\mu_\Fraka: \Fraka \otimes_R F \to \Fraka F$ by $a\otimes f \mapsto af$. Then $F$ is flat if and only if $\mu_\Fraka$ is an isomorphism for every $\Fraka$.
+\end{proposition}
+\begin{proof}
+    $\Rightarrow$) Tensoring $0 \to \Fraka \to R$ with $F$ gives an injection $\Fraka \otimes_R F \to R \otimes_R F \cong F$. Its image is $\Fraka F$, so $\mu_\Fraka$ is an isomorphism.
+
+    $\Leftarrow$) For every ideal $\Fraka \subset R$, the map $\Fraka \otimes_R F \to R \otimes_R F$ is the composite of the isomorphism $\mu_\Fraka$ and the inclusion $\Fraka F \subset F$. Hence $F$ is $R$-flat, and therefore flat by the preceding proposition.
+\end{proof}
+
+\begin{theorem}
+    Let $R$ be a commutative local ring. If $M$ is a finitely generated flat $R$-module, then $M$ is free.
+\end{theorem}
+
+As in the lecture, we prove this theorem under the additional assumption that $M$ is finitely presented. We first record two lemmas used in the proof.
+
+\begin{lemma}
+    Suppose $M$ is finitely presented and $0 \to N \to E \xrightarrow{p} M \to 0$ is exact, where $E$ is finite free. Then $N$ is finitely generated.
+\end{lemma}
+\begin{proof}
+    Take a finite presentation $0 \to K \to R^s \xrightarrow{q} M \to 0$, so $K$ is finitely generated. Since $E$ and $R^s$ are free, there are maps $u: E \to R^s$ and $v: R^s \to E$ such that $qu=p$ and $pv=q$. For $x \in N$, we have $u(x) \in K$ and
+    \[
+        x = vu(x) + (1-vu)x.
+    \]
+    Both $v(K)$ and $(1-vu)E$ lie in $N$ and are finitely generated. Thus $N=v(K)+(1-vu)E$ is finitely generated.
+\end{proof}
+
+\begin{lemma}[Nakayama's Lemma]
+    Let $(R,\Frakm)$ be a commutative local ring and $N$ a finitely generated $R$-module. If $N=\Frakm N$, then $N=0$.
+\end{lemma}
+\begin{proof}
+    Let $y_1,\cdots,y_r$ generate $N$. Since $N=\Frakm N$, there is a matrix $A=(a_{ij})$ with entries in $\Frakm$ such that $y_i=\sum_j a_{ij}y_j$ for each $i$. Thus $(I-A)(y_1,\cdots,y_r)^T=0$. The determinant of $I-A$ is congruent to $1$ modulo $\Frakm$ and hence is a unit. Multiplying by the adjugate matrix gives $y_1=\cdots=y_r=0$.
+\end{proof}
+
+\begin{proof}[Proof of the theorem for finitely presented $M$]
+    Let $\Frakm$ be the maximal ideal of $R$. Choose a basis $\bar{x}_1,\cdots,\bar{x}_n$ of $M/\Frakm M$ over $R/\Frakm$, and lift each $\bar{x}_i$ to $x_i \in M$. We claim that $x_1,\cdots,x_n$ form a basis of $M$.
+
+    First let $L=\sum_{i=1}^n Rx_i$. Since the images of the $x_i$ span $M/\Frakm M$, we have $M=L+\Frakm M$. Thus $M/L=\Frakm(M/L)$. The module $M/L$ is finitely generated, so Nakayama's lemma gives $M=L$.
+
+    Now take the exact sequence $0 \to N \to R^n \xrightarrow{p} M \to 0$, where $p(e_i)=x_i$. The first lemma shows that $N$ is finitely generated. Since $M$ is flat, tensoring this sequence with $R/\Frakm$ remains exact by the earlier lemma on short exact sequences with flat quotient. Hence
+    \[
+        0 \longrightarrow N/\Frakm N \longrightarrow (R/\Frakm)^n
+        \xrightarrow{\,\bar p\,} M/\Frakm M \longrightarrow 0.
+    \]
+    The map $\bar p$ is an isomorphism because it sends the standard basis to $\bar{x}_1,\cdots,\bar{x}_n$. Therefore $N/\Frakm N=0$, and Nakayama's lemma gives $N=0$. Thus $p$ is an isomorphism and $x_1,\cdots,x_n$ is a basis of $M$.
+\end{proof}
+
+The higher $\Tor$ functors measure the failure of tensoring to be exact.
+
+\begin{definition}
+    A \textit{projective resolution} of a module $M$ is an exact sequence $\cdots \to P_2 \xrightarrow{d_2} P_1 \xrightarrow{d_1} P_0 \xrightarrow{\epsilon} M \to 0$ with projective modules $P_i$.
+\end{definition}
+
+Consider tensoring this resolution with a module $N$ to obtain $\cdots P_2 \otimes N \to P_1 \otimes N \to P_0 \otimes N \to 0$.
+
+\begin{definition}
+    The $\Tor$ functor is defined as $$\Tor^R_i(M, N) = H_i(P_\bullet \otimes N) = \frac{\Ker(P_i \otimes N \to P_{i-1}\otimes N)}{\Im(P_{i+1}\otimes N \to P_i \otimes N)}$$
+\end{definition}
+
+\begin{theorem}
+    The following are equivalent.
+    \begin{enumerate}
+        \item $M$ is flat.
+        \item $\Tor_1(M, N) = 0$ for all $N$.
+        \item $\Tor_i(M, N) = 0$ for all $N$, all $i \geq 1$.
+    \end{enumerate}
+\end{theorem}
+
+\subsection{Miscellaneous}
+Let $A, B$ be commutative rings with unity and $\phi: A \to B$ a ring homomorphism. Then every $B$-module $N$ is also an $A$-module with the action given as $a\cdot n = f(a)n$.
+\begin{definition}
+    Let $M$ be an $A$-module. Then \textit{extension of base} provides a way to obtain a $B$-module from $M$ in a natural manner, given by $M_B = B \otimes_A M$. Its action is given by $b\cdot(b' \otimes m) = bb' \otimes m$.
+\end{definition}
+
+\section{Algebraic Equations}
+\subsection{Integral Ring Extensions}
+In this subsection we examine integral ring extensions, which generalize algebraic field extensions. Much of the theory parallels the theory of algebraic field extensions. We assume rings to be commutative and unital.
+
+\begin{definition}
+    If $A \subset B$, for rings $A$ and $B$, an element $\alpha \in B$ is said to be \textit{integral} over $A$ if there exists some $n\geq 1$ and $a_{n-1}, \cdots a_0 \in A$ such that $\alpha^n + a_{n-1}\alpha^{n-1} + \cdots + a_0 = 0$. $B$ is integral over $A$ if every element of $B$ is integral over $A$.
+\end{definition}
+Notice that the polynomial is restricted to monic polynomials. This is a genuine restriction over rings. Over a field, any nonzero polynomial can be made monic.
+
+\begin{definition}
+    An $A$-module $M$ is \textit{faithful} if $rM=0$ implies $r=0$.
+\end{definition}
+
+\begin{proposition}
+    The following conditions are equivalent.
+    \begin{enumerate}
+        \item $\alpha$ is a root of a nonzero monic polynomial in $A[x]$.
+        \item $A[\alpha]$ is a finitely generated $A$-module.
+        \item There exists a faithful module over $A[\alpha]$ which is a finitely generated $A$-module.
+    \end{enumerate}
+\end{proposition}
+\begin{proof}
+    The directions $1 \Rightarrow 2$ and $2 \Rightarrow 3$ are trivial; take $A[\alpha]$ itself for the latter. It remains to show $3 \Rightarrow 1$. Suppose $M$ is the faithful $A[\alpha]$-module generated by $w_1, \cdots, w_n$ over $A$. By $\alpha M \subset M$, there exists a system of equations
+    \begin{align*}
+        \alpha w_1 &= a_{11}w_1 + \cdots a_{1n}w_n \\
+        &\cdots\\
+        \alpha w_n &= a_{n1}w_1 + \cdots a_{nn}w_n,
+    \end{align*}
+    which implies $(\alpha I_n - \CalA)\mathbf{w} = 0$ where $A_{ij} = a_{ij}$ and $\mathbf{w}_i = w_i$. Using $(\adj X)X = (\det X)I_n$, $\det(\alpha I_n - \CalA)$ annihilates $\mathbf{w}$, and hence $M$. Because $M$ is faithful, $\det(\alpha I_n - \CalA) = 0$, which shows $\alpha$ is a root of a monic polynomial of degree $n$.
+\end{proof}
+
+\begin{proposition}
+    Let $A$ be an integral domain and $K$ its field of quotients. If $\alpha$ is algebraic over $K$, then $c\alpha$ is integral over $A$ for some nonzero $c \in A$.
+\end{proposition}
+\begin{proof}
+    The proof is trivial by multiplying an adequate element of $A$.
+\end{proof}
+
+\begin{proposition}
+    If $B$ is integral over $A$ and a finitely generated $A$-algebra, then $B$ is a finitely generated $A$-module.
+\end{proposition}
+\begin{proof}
+    Write $B=A[\alpha_1,\ldots,\alpha_n]$. For each $i$, choose a monic polynomial of degree $d_i$ over $A$ with root $\alpha_i$. Reducing powers by these polynomials shows that the monomials $\alpha_1^{e_1}\cdots\alpha_n^{e_n}$ with $0\le e_i<d_i$ generate $B$ as an $A$-module.
+\end{proof}
+
+The preceding proposition is the analogue of the familiar result for fields: If $K$ is a finitely generated algebraic extension field of $k$, then $K$ is a finite extension of $k$.
+
+\begin{definition}
+    A class $\CalC$ of extension rings $A \subset B$ is called \textit{distinguished} if it satisfies the following conditions.
+    \begin{enumerate}
+        \item If $A \subset B \subset C$, $(A \subset C) \in \CalC \iff (A\subset B), (B \subset C) \in \CalC$.
+        \item If $A \subset B, C$ where $B, C \subset R$, $(A \subset B), (A\subset C) \in \CalC$ implies $(C\subset B[C]) \in \CalC$, where $B[C]$ is the smallest ring containing $B$ and $C$.
+    \end{enumerate}
+\end{definition}
+An equivalent form of condition 2 is obtained by replacing $C\subset B[C]$ by $A\subset B[C]$, by condition 1.
+
+\begin{proposition}
+    Integral ring extensions form a distinguished class.
+\end{proposition}
+\begin{proof}
+    $\Rightarrow$ of 1 is trivial, we show $\Leftarrow$ of 1. Take $\alpha \in C$, then $\alpha^n + b_{n-1}\alpha^{n-1} + \cdots b_0 = 0$ for some $n \geq 1$ and $b_0, \cdots, b_{n-1} \in B$. Let $B_1=A[b_0, \cdots, b_{n-1}]$. Then $B_1[\alpha]$ is a faithful $A[\alpha]$ module and a finitely generated $A$-module. Thus $\alpha$ is integral over $A$, and so is $C$.
+
+    2) $C[B]$ is generated by $C$ and $B$, and it may be easily shown that every element of $B$ is integral over $C$. Thus it suffices to show that integral elements form a ring. This is shown in the next proposition.
+\end{proof}
+
+\begin{proposition}
+    Let $A\subset C$ and let $B$ be the set of elements of $C$ integral over $A$. Then $B$ is a subring of $C$.
+\end{proposition}
+\begin{proof}
+    For $\alpha, \beta \in B$, consider $A[\alpha, \beta]$. It is faithful over $A[\alpha+\beta]$ and $A[\alpha\beta]$ and is a finitely generated $A$-module, thus $\alpha+\beta, \alpha\beta \in B$.
+\end{proof}
+
+\begin{definition}
+    The ring $B$ in the previous proposition is the \textit{integral closure} of $A$ in $C$. A domain $A$ is called \textit{integrally closed} if $A$ is its own integral closure in $\Frac(A)$.
+\end{definition}
+A number field is a finite extension of $\bbQ$. For number field $K$, its subring of algebraic integers is its integral closure of $\bbZ$.
+
+\begin{proposition}
+    For integral extension $A \subset B$ and ring homomorphism $\sigma: B \to C$, $\sigma(B)$ is integral over $\sigma(A)$. The proof is trivial.
+\end{proposition}
+
+\begin{corollary}
+    Let $A$ be an integral domain and $k$ its field of fractions, $E$ a finite extension of $k$. For $\alpha \in E$ which is integral over $A$, its norm, trace and coefficients of monic minimal polynomial over $k$ are integral over $A$.
+\end{corollary}
+\begin{proof}
+    If $\alpha \in E$ is integral over $A$, $\sigma(\alpha)$ is integral over $A$ for every $k$-embedding $\sigma \in E \mapsto \bar{k}$. Thus the trace and norm are both integral because integral elements form a ring. Similar for monic minimal polynomials.
+\end{proof}
+
+\begin{definition}
+    A ring homomorphism $f: A \to B$ is called \textit{integral} if $B$ is integral over $f(A)$.
+\end{definition}
+\begin{proposition}
+    If embedding $f: A \to B$ is integral, then $S^{-1}f: S^{-1}A \to S^{-1}B$ is integral for each multiplicative subset $S$ of $A$.
+\end{proposition}
+\begin{proof}
+    Consider $b/s \in S^{-1}B$. There exists an equation $b^n + f(a_{n-1})b^{n-1} + \cdots + f(a_0) = 0$. Divide by $s^n$ to obtain $(b/s)^n + f(a_{n-1}/s)(b/s)^{n-1} + \cdots + f(a_0/s^n) = 0$.
+\end{proof}
+
+\begin{proposition}
+    If $A$ is integrally closed and $S \in A$ is a multiplicative subset, then $S^{-1}A$ is integrally closed.
+\end{proposition}
+\begin{proof}
+    Let $\alpha$ be an element of the quotient field integral over $S^{-1}A$. Then there exists an equation $\alpha^n + a_{n-1}/s_{n-1}\alpha^{n-1} + \cdots + a_0/s_0 = 0$. Let $s = s_0\cdots s_{n-1}$ and multiply both sides with $s^n$ to obtain that $s\alpha$ is integral over $A$, so $s\alpha \in A$, and hence $\alpha \in S^{-1}A$ and $S^{-1}A$ is integrally closed.
+\end{proof}
+
+\begin{definition}
+    For rings $A \subset B$ and prime ideals $\Frakp \in A$ and $\FrakP \in B$, we say $\FrakP$ \textit{lies above} $\Frakp$ if $\FrakP \cap A = \Frakp$. We say $\Frakp = \FrakP \cap A$ is the \textit{contraction} of $\FrakP$ to $A$.
+\end{definition}
+Note that if $\FrakP$ lies above $\Frakp$ and $B$ is integral over $A$, then $B/\FrakP$ is integral over $A/\Frakp$.  We will not prove the following proposition.
+\begin{proposition}
+    If $A$ is a subring of $B$ with $B$ integral over $A$, and prime ideal $\Frakp \in A$, then $\Frakp B \neq B$ and there exists a prime ideal $\FrakP\in B$ lying above $\Frakp$.
+\end{proposition}
+
+\begin{corollary}
+    Suppose $A\subset B$ is an integral extension and $\Frakp\subset\Frakq$ are prime ideals of $A$. Let $\FrakP$ be a prime ideal of $B$ lying above $\Frakp$. Then there exists a prime ideal $\FrakQ$ of $B$ containing $\FrakP$ and lying above $\Frakq$.
+\end{corollary}
+\begin{proof}
+    $A/\Frakp \hookrightarrow B/\FrakP$ is an integral extension, and $\Frakq/\Frakp$ is prime in $A/\Frakp$, so there exists a prime ideal $\FrakQ/\FrakP \subset B/\FrakP$ that lies above $\Frakq/\Frakp$ by the proposition. Then $\FrakQ \in B$ is prime and lies above $\Frakq$.
+\end{proof}
+
+\begin{proposition}
+    Suppose $A \subset B$ is an integral extension with $\FrakP\subset B$ lying over $\Frakp \subset A$. Then $\FrakP$ is maximal if and only if $\Frakp$ is maximal.
+\end{proposition}
+\begin{proof}
+    $\Rightarrow$) If $\FrakP$ is maximal in $B$, then $B/\FrakP$ is a field containing $A/\Frakp$. If $\Frakp$ is not maximal, take a nonzero maximal ideal $\Frakm$ of $A/\Frakp$. By lying-over it is the contraction of a prime of $B/\FrakP$, but the only prime in a field is $(0)$ and its contraction is $(0)$. This is a contradiction.
+
+    $\Leftarrow$) If $\Frakp$ is maximal in $A$, $A/\Frakp$ is a field. For $\alpha \in B/\FrakP$, $\alpha$ is integral over $A/\Frakp$, so $(A/\Frakp)[\alpha]$ is a field extension. Thus $\alpha^{-1}\in (A/\Frakp)[\alpha] \in B/\FrakP$, so $B/\FrakP$ is a field, $\FrakP$ maximal.
+\end{proof}
+
+\begin{corollary}
+    Comparable primes of $B$ with the same contraction to $A$ must be equal.
+\end{corollary}
+\begin{proof}
+    Suppose $\FrakP \subset \FrakQ \subset B$ are the prime ideals, with $\Frakp$ their contraction to $A$. Localize $\FrakP$ and $\FrakQ$ at $S=A\setminus\Frakp$. Then $S^{-1}\FrakP$ and $S^{-1}\FrakQ$ both extend $S^{-1}\Frakp$, the unique maximal ideal of $A_\Frakp$, and are maximal ideals of $S^{-1}B$, $S^{-1}\FrakP = S^{-1}\FrakQ$. $\FrakP = \FrakQ$.
+\end{proof}
+
+\subsection{Integral Galois Extensions}
+The following setting will be used for the subsection. Let $A$ be an integral domain integrally closed in its field of fractions $K = \Frac(A)$. $L$ is a finite Galois extension over $K$ and $G = \Gal(L/K)$ the Galois group. $\Frakp \subset A$ is a maximal ideal and $B \subset L$ the integral closure of $A$ in $L$, $\FrakP, \FrakQ \subset B$ prime ideals above $\Frakp$.
+
+\begin{proposition}
+    There exists a $K$-automorphism $\sigma \in G$ such that $\sigma\FrakP = \FrakQ$. 
+\end{proposition}
+\begin{proof}
+    Suppose there exists no $\sigma \in G$ such that $\sigma\FrakP = \FrakQ$. Then for any choice of $\sigma, \tau \in G$, $\sigma\FrakP + \tau\FrakQ = B$ due to maximality. Because all $\sigma\FrakP$ and $\tau\FrakQ$ are pairwise comaximal, by Chinese remainder theorem there exists a $x \in B$ such that $x \equiv 0 \mod \sigma\FrakP$ and $x\equiv 1 \mod\tau\FrakQ$ for every $\sigma, \tau \in G$. Let $a = N_{L/K}(x) = \prod \sigma(x)$ be the norm of $x$. Verify $a$ is fixed by $G$, i.e., $a \in B \cap K = A$. Now observe $a \in A$. Because $x \in \FrakP$ given $\sigma=e$, $a \in A \cap \FrakP = \Frakp$. Similarly, $a-1 \in A \cap \FrakQ = \Frakp$, giving $1 \in \Frakp$, contradiction.
+\end{proof}
+Equivalently, $G$ acts transitively on the prime ideals of $B$ above $\Frakp$.
+
+\begin{corollary}
+    Let $E$ be a separable finite extension of $K$ and $B$ the integral closure of $A$ in $E$. $\Frakp$ a maximal ideal of $A$. Then there exists a finite number of primes of $B$ lying above $\Frakp$.
+\end{corollary}
+\begin{proof}
+    $K \subset E$ may be extended to $K \subset E \subset L$ with $L/K$ finite Galois. Apply the preceding proposition to this Galois extension.
+\end{proof}
+
+\begin{definition}
+    Write $G_\FrakP=\{\sigma\in G\mid \sigma\FrakP=\FrakP\}$ for the \textit{decomposition group} and $L^\dec=L^{G_\FrakP}$ for the \textit{decomposition field}. Set $B^\dec=B^{G_\FrakP}=B\cap L^\dec$ and $\CalD=\FrakP\cap B^\dec$. It may be useful to keep the following picture in mind.
+    \begin{center}
+        \begin{tikzcd}
+            \FrakP\arrow[r, hook] & B\arrow[r, hook] & L\arrow[r, leftrightarrow, dotted] & 1\\
+            \CalD\arrow[r, hook]\arrow[u, hook] & B^\dec\arrow[r, hook]\arrow[u, hook] & L^\dec\arrow[u, hook]\arrow[r, leftrightarrow, dotted] & G_\FrakP\\
+            \Frakp\arrow[r, hook]\arrow[u, hook] & A \arrow[u, hook]\arrow[r, hook] & K\arrow[u, hook]\arrow[r, leftrightarrow, dotted] & G
+        \end{tikzcd}
+    \end{center}
+\end{definition}
+A few remarks: every $\sigma \in G_\FrakP$ induces a canonical automorphism of $B/\FrakP$, $\bar{b} \mapsto \overline{\sigma(b)}$, and the primes above $\Frakp$ correspond to elements of $G/G_\FrakP$.
+
+\begin{proposition}
+    $L^\dec$ is the smallest intermediate field $E$, i.e., $K \subset E \subset L$, such that $\FrakP$ is the only prime of $B$ above $\FrakP \cap (B \cap E)$.
+\end{proposition}
+\begin{proof}
+    First, take $E=L^\dec$. Then $\FrakP\cap(B\cap E)=\CalD$. If $\FrakQ$ is another prime of $B$ over $\CalD$, transitivity for the integral closure $B^\dec\subset B$ and the extension $L/L^\dec$ gives $\sigma\in\Gal(L/L^\dec)$ with $\sigma\FrakP=\FrakQ$. But $\Gal(L/L^\dec)=G_\FrakP$ fixes $\FrakP$.
+
+    Now, suppose $E$ is a field with such properties. Consider $\sigma \in \Gal(L/E)$. $\sigma$ fixes $\FrakP$, and therefore $\sigma \in G_\FrakP$, then Galois correspondence implies $L^\dec \subset E$.
+\end{proof}
+
+\begin{proposition}
+    The canonical embedding $A/\Frakp \to B^\dec/\CalD$ is surjective, hence is an isomorphism.
+\end{proposition}
+\begin{proof}
+    For $\sigma \in G\setminus G_\FrakP$, denote $\CalD_\sigma = \sigma^{-1}\FrakP \cap B^\dec$. Since $\Frakp \subset A$ is maximal, $\CalD$ and $\CalD_\sigma$ are maximal, and hence pairwise comaximal ideals of $B^\dec$. 
+    Take $x \in B^\dec$, and due to CRT there exists a $y \in B^\dec$ such that $y \equiv x \mod \CalD$ and $y \equiv 1 \mod \CalD_\sigma$ for $\sigma \notin G_\FrakP$. We claim that the norm $a = N_{L^\dec/K}(y) = \prod_{\bar\sigma\in G/G_\FrakP} \sigma(y) \in A$ induces the desired preimage. First, $y \equiv x \mod \CalD$ and hence $y \equiv x \mod\FrakP$. Next, $y-1 \in \sigma^{-1}\FrakP$, so $\sigma(y) -1 \in \FrakP$ for all $\sigma \in G\setminus G_\FrakP$. Modular multiplication gives $a \equiv x \mod \FrakP$, so $a-x\in B^\dec\cap\FrakP=\CalD$. Thus $\bar a=\bar x$ in $B^\dec/\CalD$.
+\end{proof}
+
+\begin{proposition}
+    $B/\FrakP$ is a normal extension of $A/\Frakp$, and $G_\FrakP \to \Aut_{A/\Frakp}(B/\FrakP)$ is surjective.
+\end{proposition}
+\begin{proof}
+    The residue extension $\bar B/\bar A$, where $\bar A=A/\Frakp$ and $\bar B=B/\FrakP$, is algebraic by integrality. For any $x\in B$, its minimal polynomial $f(X)$ over $K$ lies in $A[X]$ because $x$ is integral and $A$ is integrally closed. Since $L/K$ is normal, $f(X)$ splits in $L[X]$. Its roots are integral over $A$, so the splitting is in $B[X]$. Reduction gives a splitting of $\bar f(X)$ in $\bar B[X]$. The minimal polynomial of $\bar x$ over $\bar A$ divides $\bar f$ and therefore also splits in $\bar B[X]$. This proves normality.
+
+    Let $E$ be the maximal separable subextension of $\bar B/\bar A$. Then $E/\bar A$ is Galois, and restriction $\Aut_{\bar A}(\bar B)\to\Aut_{\bar A}(E)$ is injective because $\bar B/E$ is purely inseparable. To see that $E/\bar A$ is finite, take any finite subextension $E_0/\bar A$ of $E/\bar A$. By the primitive element theorem $E_0=\bar A(\bar u)$ for some $\bar u\in\bar B$. Lift $\bar u$ to $u\in B$. Its minimal polynomial over $K$ has degree at most $[L:K]$, and its monic reduction annihilates $\bar u$. Thus $[E_0:\bar A]\le [L:K]$ for every finite subextension. Every finite linearly independent subset of $E$ is contained in one such subextension, so $[E:\bar A]\le [L:K]$.
+    
+    Replacing $K$ and $A$ by $L^\dec$ and $B^\dec$ leaves the residue extension unchanged, since $A/\Frakp\cong B^\dec/\CalD$. For this extension the Galois group is $G_\FrakP$. Choose a primitive element $\bar x$ of $E/\bar A$ and a lift $x\in B$. Let $f(X)\in B^\dec[X]$ be the minimal polynomial of $x$ over $L^\dec$. For $\tau\in\Aut_{\bar A}(\bar B)$, $\tau(\bar x)$ is a root of $\bar f(X)$. Since $f(X)$ splits in $B[X]$, some root $x'$ of $f(X)$ reduces to $\tau(\bar x)$. There is a $\sigma\in G_\FrakP$ with $\sigma(x)=x'$. Then $\bar\sigma$ and $\tau$ agree on $\bar x$, hence on $E$, and the injectivity of restriction gives $\bar\sigma=\tau$.
+\end{proof}
+
+\begin{corollary}
+    Let $\Omega$ be the algebraic closure of $A/\Frakp$, $\varphi: A \to A/\Frakp$ be the canonical map, and $\psi_1, \psi_2: B \to \Omega$ homomorphisms extending $\varphi$. Then $\psi_1 = \psi_2 \circ \sigma$ for some $\sigma \in G(L/K)$.
+\end{corollary}
+\begin{proof}
+    First, $\Frakp$ is maximal in $A$, and $\FrakP_1 = \Ker \psi_1$ and $\FrakP_2 = \Ker \psi_2$ are prime ideals above $\Frakp$, so they are also maximal. Therefore there exists an automorphism $\sigma_0 \in G$ such that $\sigma_0 \FrakP_1 = \FrakP_2$. This implies $\psi_1$ and $\psi_2\circ \sigma_0$ have the same kernel $\FrakP_1$. They induce two embeddings $\alpha, \beta: B/\FrakP_1 \to \Omega$ defined as $\alpha(\bar b) = \psi_1(b)$ and $\beta(\bar b) = \psi_2 \circ \sigma_0 (b)$. We have shown that $B/\FrakP_1$ is a normal extension of $A/\Frakp$, and therefore the images into the algebraic closure coincide, i.e., $\alpha(B/\FrakP_1) = \beta(B/\FrakP_1)$. Therefore $\tau = \beta^{-1}\circ\alpha \in \Aut_{A/\Frakp}(B/\FrakP_1)$. By the previous proposition we know that there exists a $\delta\in G_{\FrakP_1}$ such that $\bar \delta = \tau$. Verify $\psi_1 = \psi_2 \circ \sigma_0 \circ \delta$.
+\end{proof}
+
+\begin{corollary}
+    Let $\FrakP$ be the only prime of $B$ above $\Frakp$. Let $f(X)$ be a polynomial in $A[X]$ that is monic irreducible over $K$ and has a root in $B$. Then $\bar f$ is a power of a monic irreducible polynomial in $(A/\Frakp)[X]$.
+\end{corollary}
+\begin{proof}
+    $f$ splits in B, and therefore $\bar f$ splits in $B/\FrakP$. All the roots of $f$ in $B$ are conjugates, say $\sigma(\alpha_i) = \alpha_j$. Because $G = G_\FrakP$, every such $\sigma$ may be moved to an element of $\Aut_{A/\Frakp}(B/\FrakP)$ such that $\bar\sigma(\bar\alpha_i) = \bar\alpha_j$, so the roots of $\bar f$ are conjugate. Thus $\bar f$ is a power of the same monic irreducible polynomials.
+\end{proof}
+
+\begin{proposition}
+    There exists $\alpha\in B$ such that $L=K(\alpha)$, its monic minimal polynomial $f$ lies in $A[X]$, and $L$ is the splitting field of $f$ over $K$. Furthermore, if $\bar f\in(A/\Frakp)[X]$ is separable, then $G_\FrakP\cong\Gal(\bar E/(A/\Frakp))$, where $\bar E\subset B/\FrakP$ is the splitting field of $\bar f$.
+\end{proposition}
+\begin{proof}
+    For the first part, primitive element theorem guarantees that $L = K(\beta)$ for some $\beta \in L$ and there exists a monic irreducible polynomial $g(X)\in K[X]$ of which $\beta$ is a root. $L$ is the splitting field of $g$. Verify that there exists some nonzero $d\in A$ such that $f(X) = d^n g(X/d)$ is in $A[X]$, and hence $\alpha = d\beta$ is integral over $A$. Moreover, $L = K(\alpha)$ and is the splitting field of $f(X)$.
+
+    Reduction and restriction give a homomorphism $G_\FrakP\to\Gal(\bar E/(A/\Frakp))$. Every automorphism of $\bar E$ over $A/\Frakp$ extends to $B/\FrakP$ by normality, and the preceding surjectivity result lifts it to $G_\FrakP$. For injectivity, suppose $\sigma\in G_\FrakP$ induces the identity on $\bar E$. Then every root of $f$ and its image under $\sigma$ have the same reduction. Since $\bar f$ has distinct roots, the reduction is injective on the roots of $f$. Thus $\sigma$ fixes $\alpha$ and is the identity on $L=K(\alpha)$.
+\end{proof}
+
+\subsection{Extension of Homomorphisms}
+The goal of this subsection is to prove that if $A$ is a subring of a field $L$, then $x\in L$ is integral over $A$ if and only if $x\in V$ for every valuation ring $V\subset L$ containing $A$.
+
+For ring homomorphism $\varphi: A \to L$ from ring $A$ to field $L$, denote $\Frakp = \Ker \varphi$. Observe that $\varphi$ can be uniquely extended to $A_\Frakp \to L$ where $A_\Frakp = S^{-1}A$ for $S = A \setminus \Frakp$.
+
+Let $B$ be an integral extension of $A$, and let $\varphi:A\to L$ be a homomorphism to an algebraically closed field with maximal kernel $\Frakm$. Choose a maximal ideal $\FrakM$ of $B$ lying over $\Frakm$. Then $B/\FrakM$ is an algebraic extension of $A/\Frakm$, so the induced embedding $A/\Frakm\hookrightarrow L$ extends to an embedding $B/\FrakM\hookrightarrow L$. Composing with $B\to B/\FrakM$ gives the desired extension of $\varphi$.
+
+The two preceding remarks lead to the following result.
+
+\begin{proposition}
+    Let $A \subset B$ be an integral extension, and $\Omega$ an algebraically closed field. Every homomorphism $\varphi: A \to \Omega$ extends to $B \to \Omega$.
+\end{proposition}
+\begin{proof}
+    Let $\Frakp = \Ker \varphi$, then notice $\Frakp$ is prime, and $\varphi$ extends to $A_\Frakp \to \Omega$, its kernel being the unique maximal ideal of $A_\Frakp$. Thus it extends to $B \to S^{-1}B \to \Omega$. 
+\end{proof}
+
+\begin{theorem}
+    Let $A$ be a subring of field $K$, and $x \in K^\times$. A homomorphism $\varphi: A \to \Omega$ for algebraically closed $\Omega$ extends to either $A[x]$ or $A[x^{-1}]$.
+\end{theorem}
+\begin{proof}
+    Localize as usual using $\Frakp = \Ker \varphi$, then the unique maximal ideal of $A_\Frakp$ is $\Frakm = \Frakp A_\Frakp$. Consider the two cases, $\Frakm A_\Frakp [x^{-1}] = A_\Frakp[x^{-1}]$ or $\neq A_p [x^{-1}]$. We only prove the first case, where we can say $1 = a_0 + a_1(1/x) + \cdots a_n(1/x)^n$. Then $(a_0-1)x^n + a_1 x^{n-1} + \cdots a_n = 0$ with $a_0-1$ a unit, and $x$ is integral, leading to $\varphi$ being extendable to $A[x]$. 
+\end{proof}
+
+\begin{corollary}\label{cor:maxext}
+    Let $A$ be a subring of field $K$, and let $\varphi: A \to L$ be a homomorphism into algebraically closed field $L$. Let $B$ be the domain of the maximal extension of $\varphi$ to $B \to L$. Then $B$ is local, and for each $x \in K^\times$, $x \in B$ or $x^{-1} \in B$.
+\end{corollary}
+
+\begin{definition}
+    A \textit{valuation ring} of $K$ is a subring $V$ of $K$ such that for $x \in K^\times$, $x \in V$ or $x^{-1} \in V$.
+\end{definition}
+
+The ring described in Corollary \ref{cor:maxext} is therefore a valuation ring. A valuation ring $V$ of $K$ has $K$ as its field of fractions. Also, every valuation ring is local, because the nonunits of $V$ form the unique maximal ideal. Moreover, every valuation ring is integrally closed.
+
+\begin{definition}
+    A \textit{place} $\varphi$ of a field $K$ into a field $F$ is a map $\varphi: K \to F \cup \{\infty\}$ such that $\varphi(0) = 0, \varphi(1) = 1$ and $\varphi(a+b)=\varphi(a)+\varphi(b)$, $\varphi(ab)=\varphi(a)\varphi(b)$ whenever the right hand side is defined. Operations including $\infty$ are defined by $a+\infty = \infty$ for $a \in F$, $a \cdot \infty = \infty$ for $a \in F^\times$, $\infty \cdot \infty = \infty$. The expressions $\infty+\infty$, $0\cdot\infty$, and $\infty\cdot0$ are undefined.
+\end{definition}
+
+\begin{definition}
+    Two places $\varphi_1: K \to F_1 \cup \{\infty\}$ and $\varphi_2: K \to F_2 \cup \{\infty\}$ are \textit{equivalent} when there exists an isomorphism $\sigma: \varphi_1(K) \to \varphi_2(K)$ extended to $\sigma(\infty) = \infty$ such that $\varphi_2 = \sigma \circ \varphi_1$.
+\end{definition}
+
+There is a one-to-one correspondence between equivalence classes of places and valuation rings of $K$. For a place $\varphi$, the set $\CalO$ of elements on which it is finite is a valuation ring. Conversely, for a valuation ring $\CalO$ with maximal ideal $\Frakm$, define $\varphi:K\to(\CalO/\Frakm)\cup\{\infty\}$ by $\varphi(a)=\bar a$ for $a\in\CalO$ and $\varphi(a)=\infty$ otherwise. This is a place, and every place with valuation ring $\CalO$ is equivalent to it.
+
+\begin{proposition}
+    Let $\Frako$ be a local ring in a field $L$, with unique maximal ideal $\Frakm$. Then $x \in L$ is integral if and only if $x$ lies in every valuation ring $\CalO$ of $L$ that \textit{lies over} $\Frako$, that is, the maximal ideal $\FrakM$ of $\CalO$ satisfies $\FrakM \cap \Frako = \Frakm$. 
+\end{proposition}
+\begin{proof}
+    Suppose $x \in L$ is not integral over $\Frako$. Then consider the ideal $(\Frakm, x^{-1}) \subset \Frako[x^{-1}]$. This ideal is proper, because otherwise $1 = a_nx^{-n} + \cdots a_1x^{-1} + y$ for $a_i \in \Frako$ and $y \in \Frakm$, leading to $(y-1)x^n + a_1x^{n-1} + \cdots a_n = 0$. Locality of $\Frako$ induces that $y-1$ is a unit, and hence $x$ is integral over $\Frako$, contradicting the premise. Thus there exists a maximal ideal $\Frakp \subset \Frako[x^{-1}]$ including $(\Frakm, x^{-1})$. Now take the map $\Frako[x^{-1}] \to \Frako[x^{-1}]/\Frakp \to \Omega$ for some algebraically closed $\Omega$. This map is extended to some $\CalO \to \Omega$ for a valuation ring $\CalO$ that contains $\Frako[x^{-1}]$, and because $x^{-1} \in \Frakp$ is in the kernel of its place, it is a nonunit in $\CalO$, therefore $x \notin \CalO$.
+
+    For the converse, when $0 \neq x \in L$ is integral over $\Frako$, there exists some coefficients of $\Frako$ satisfying $x^n + a_{n-1}x^{n-1} + \cdots a_0 = 0$. Suppose $x\notin\CalO$, then $x^{-1}\in \CalO$ and $\varphi(x^{-1}) = 0$ for its place $\varphi$. Dividing the integral equation by $x^n$ and applying $\varphi$ gives $\varphi(1)=0$, a contradiction.
+\end{proof}
+
+\begin{proposition}
+    Let $A$ be a subring of a field $L$. $x\in L$ is integral over $A$ if and only if it lies in every valuation ring $V \subset L$ containing $A$.
+\end{proposition}
+\begin{proof}
+    $\Rightarrow$ direction is shown in the same way as above. For $\Leftarrow$, the premise is, in other words, that every place of $L$ finite on $A$ is finite on $x$. Assuming $x \neq 0$, consider the two cases: $x^{-1}$ is a unit in $A[x^{-1}]$ or not. In the former, the inverse of $x^{-1}$ is written as $x = a_0 + a_1(x^{-1}) + \cdots a_{n-1}x^{-n+1}$, showing integrality of $x$. In case of the latter, consider maximal ideal of $A[x^{-1}]$, $\Frakm$ containing $x^{-1}$, and extend $A[x^{-1}] \to A[x^{-1}]/\Frakm$ to a place. In the corresponding valuation ring, $A$ is finite and $x^{-1}$ is nonunit, so $x$ is not finite, contradiction.
+\end{proof}
+
+\subsection{Transcendence Bases}
+\begin{definition}
+    Let $K$ be a field extension of $k$. Then $b_1, \cdots, b_n \in K$ are said to be \textit{algebraically independent} over $k$ if the map $k[x_1, \cdots, x_n] \to K$ given by $x_i \mapsto b_i$ is injective. This is equivalent to the distinct monomials of $b_1, \cdots b_n$ being linearly independent over $k$. An infinite set is said to be \textit{algebraically independent} if every finite subset of it is. A \textit{transcendence basis} is a maximal algebraically independent set. 
+\end{definition}
+
+\begin{proposition}
+    An algebraically independent set $S$ is a transcendence basis of $K$ over $k$ if and only if $K$ is an algebraic extension of $k(S)$. The proof is trivial.
+\end{proposition}
+
+Now we prove that any two transcendence bases have the same cardinality, as in the dimension theorem of linear algebra. We present two lemmas beforehand.
+\begin{lemma}
+    If $a$ is transcendental over $k$ and algebraic over $k(b)$, $b$ is algebraic over $k(a)$. The proof is trivial.
+\end{lemma}
+\begin{lemma}
+    If $K$ is algebraic over $k(a_1, \cdots, a_m)$ and  $b_1, \cdots b_s \in K$ are algebraically independent, then $s \leq m$. 
+\end{lemma}
+\begin{proof}
+    Suppose, for induction that $K$ is algebraic over $k(b_1, \cdots b_j, a_{j+1}, \cdots a_m)$. Denote $F_j = k(b_1, \cdots b_j)$, then $b_{j+1}$ is transcendental over $F_j$ while algebraic over $F_j(A)$ where $A = \{a_{j+1}, \cdots a_m\}$. Take the minimal subset $H \subset A$ that makes $b$ algebraic over $F_j(H)$. Take any $a \in H$, then $a$ is algebraic over $F_j(H\setminus {a}, b)$ by the previous lemma, and setting $a = a_{j+1}$, the induction may continue. Since this process must abort before $K$ is algebraic over $k(b_1, \cdots b_s)$ and $s > m$, $s \leq m$.
+\end{proof}
+\begin{theorem}
+    Two transcendence bases have the same cardinality, denoted by $\trdeg_k(K)$
+\end{theorem}
+\begin{proof}
+    If one basis is finite, the preceding lemma bounds the size of every finite subset of the other. Hence both are finite, and applying the lemma in both directions gives equality. Now let $B,C$ be two infinite transcendence bases. Each $c\in C$ is algebraic over $k(S)$ for some finite $S\subset B$. For each such $S$, at most $|S|$ elements of $C$ are algebraic over $k(S)$, again by the preceding lemma. An infinite set $B$ has $|B|$ finite subsets, so $|C|\le |B|$. Interchanging $B$ and $C$ gives the other inequality.
+\end{proof}
+
+\begin{theorem}
+    Let $k \subset E \subset K$ be a field extension. If $B$ is a transcendence basis of $E$ over $k$ and $C$ is a transcendence basis of $K$ over $E$, then $B \cup C$ is a transcendence basis of $K$ over $k$, and therefore $\trdeg_k K = \trdeg_k E + \trdeg_E K$. The proof is again not so hard, we omit it.
+\end{theorem}
+
+\subsection{Linear Disjointness}
+\begin{definition}
+    Let $K, L$ be extension fields of $k$ in a field $M$. $K$ and $L$ are \textit{linearly disjoint} if any $k$-linearly independent subset of $K$ remains linearly independent over $L$.
+\end{definition}
+
+We first show that this definition is indeed symmetric. Suppose the definition holds, and assume $y_1, \cdots y_s \in L$ are $k$-independent, and $\sum x_i y_i = 0$ for $x_i \in K$. Let $\{e_1, \cdots e_m\}$ be a vector space basis for $\spn_k\{x_1, \cdots x_s\}$, and denote $x_i = \sum c_{ij}e_j$. Then $\sum \sum c_{ij}e_jy_i = 0$, and the definition assures $\{e_1, \cdots e_m\}$ is linearly independent over $L$, so $\sum c_{ij}y_i = 0$ for each $j$, leaving $c_{ij} = 0$, hence each $x_i = 0$. Thus $y_1, \cdots y_s$ are linearly independent over $K$.
+
+\begin{proposition}
+    If $u_1, \cdots u_r$ are algebraically independent over $L$, then $k(u_1, \cdots u_r)$ and $L$ are linearly disjoint over $k$.
+\end{proposition}
+\begin{proof}
+    By symmetry it suffices to show that $k$-linearly independent elements $y_1,\ldots,y_s\in L$ remain independent over $k(u_1,\ldots,u_r)$. Given a relation $\sum_i h_i(u)y_i=0$, clear denominators to obtain $\sum_i p_i(u)y_i=0$ with $p_i\in k[u_1,\ldots,u_r]$. Write $p_i(u)=\sum_\alpha c_{i\alpha}u^\alpha$. The distinct monomials $u^\alpha$ are linearly independent over $L$, so $\sum_i c_{i\alpha}y_i=0$ for every $\alpha$. Independence of the $y_i$ over $k$ gives $c_{i\alpha}=0$ for every $i,\alpha$, and hence each $h_i=0$.
+\end{proof}
+
+\begin{proposition}[Degree Test]
+    Suppose $[K: k] < \infty$. $K, L$ are linearly disjoint over $k$ if and only if $[KL:L] = [K:k]$. 
+\end{proposition}
+\begin{proof}
+    Suppose $\{e_1, \cdots e_n\}$ is a vector space basis of $K$ over $k$. First, we establish that $M = \spn_L \{e_1, \cdots e_n\}$ is a field, which we denote $KL$. The only nontrivial part is showing $a \in M\setminus \{0\}$ has an inverse, which can be shown by using the fact that $M$ is finite dimensional over $L$ and $a \cdot$ is full rank. Then the desired proposition reduces to showing that $\{e_1, \cdots e_n\}$ is linearly independent over $L$ if and only if $K$ and $L$ are linearly disjoint. This is not difficult.
+\end{proof}
+
+Some simple examples of the degree test: $\bbQ[\sqrt{2}]$ and $\bbQ[\sqrt{3}]$ are linearly disjoint over $Q$, whereas $\bbQ[\sqrt[3]{2}]$ and $\bbQ[\omega\sqrt[3]{2}]$ are not.
+
+\begin{theorem}[Noether Normalization]
+    Let $R = k[x_1, \cdots x_n]$ be an integral domain, and $r = \trdeg_k(\Frac R)$. Then there exists some algebraically independent $z_1, \cdots z_r \in R$ such that $R$ is a finitely generated module over $k[z_1, \cdots z_r]$.
+\end{theorem}
+
+Before proving the theorem, consider $R=k[x,y]/(xy-1)\cong k[x,x^{-1}]$. This is not finite as a module over $k$ or over $k[x]$. In the latter case, finiteness would make $x^{-1}$ integral over $k[x]$, which it is not. Now take $s=x+x^{-1}$. Then $x^2-sx+1=0$ and $x^{-1}=s-x$, so $R=k[s][x]$ is finite over $k[s]$.
+
+\begin{proof}
+    We induct on the number $n$ of generators. If $x_1,\ldots,x_n$ are algebraically independent, take them as the $z_i$, with $r=n$. This includes $n=0$. Otherwise choose a nonzero relation $f(x_1,\ldots,x_n)=0$ and an integer $d\ge 2$ larger than every exponent appearing in $f$. Set $y_i=x_i-x_1^{d^{i-1}}$ for $2\le i\le n$, and consider the polynomial
+    \[
+        g(T,Y_2,\ldots,Y_n)=f(T,Y_2+T^d,\ldots,Y_n+T^{d^{n-1}}).
+    \]
+    A monomial indexed by $\alpha$ contributes a highest power of $T$ of degree $\alpha_1+d\alpha_2+\cdots+d^{n-1}\alpha_n$. These degrees are distinct for distinct $\alpha$ by base-$d$ expansion. Thus the leading coefficient of $g$ as a polynomial in $T$ is a nonzero element of $k$. Dividing by it and evaluating at $(x_1,y_2,\ldots,y_n)$ shows that $x_1$ is integral over $R_1=k[y_2,\ldots,y_n]$. Since $R=R_1[x_1]$, it is finite over $R_1$. The induction hypothesis makes $R_1$ finite over a polynomial ring $k[z_1,\ldots,z_r]$. The number of $z_i$ is $r$ because $\Frac(R)$ is algebraic over $\Frac(R_1)$. It follows that $R$ is finite over $k[z_1,\ldots,z_r]$.
+\end{proof}
+
+We return to the example of $R = k[x_1, x_2]$ with relation $f=x_1x_2-1 = 0$. Take $d = 2$ and $y_2 = x_2 - x_1^2$, and we obtain that $x_1^3 + x_1y_2 - 1 = 0$. Thus $R$ is finite over $k[x_2-x_1^2]$.
+
+\begin{theorem}[Homomorphism form of Hilbert's Nullstellensatz]
+    Suppose $R = k[x_1, \cdots x_n]$ is a finitely generated $k$-algebra, and $L$ an algebraically closed field. Given field embedding $\varphi: k\hookrightarrow L$, there exists an extension $\Phi: R \to L$.
+\end{theorem}
+\begin{proof}
+    Take a $\Frakm$, a maximal ideal of $R$. Then the field $K = R/\Frakm$ is $K = k[\xi_1, \cdots \xi_n]$ for $\xi_i = \bar x_i$. Let a transcendence basis of the extension $K/k$ be $\{t_1, \cdots t_r\}$, then $k \subset k(t_1, \cdots t_r) \subset K$ where the latter extension is algebraic. Each $\xi_i$ is a root of some monic equation over $k(t_1, \cdots t_r)$, let $h(T_1, \cdots T_r)$ to be divisible by every denominator. Setting $A = k[t_1, \cdots t_r, 1/h]$, $K$ is integral over $A$.
+    
+    Let $h^\varphi$ be the polynomial obtained by applying $\varphi$ to its coefficients. Because $L$ is algebraically closed, it is infinite and there exists some $(c_1, \cdots c_r) \in L^r$ such that it is not a root of $h^\varphi$. Consider the evaluation $A \to L$ given by $t_i \mapsto c_i$. Because $K$ is integral over $A$, it extends to $R \to K=R/\Frakm \to L$.
 \end{proof}
 
 \end{document}

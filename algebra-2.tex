@@ -1097,11 +1097,152 @@ Consider tensoring this resolution with a module $N$ to obtain $\cdots P_2 \otim
     \end{enumerate}
 \end{theorem}
 
-\subsection{Miscellaneous}
-Let $A, B$ be commutative rings with unity and $\phi: A \to B$ a ring homomorphism. Then every $B$-module $N$ is also an $A$-module with the action given as $a\cdot n = f(a)n$.
+\subsection{Extension of Base and Tensor Algebras}
+Let $A, B$ be commutative rings with unity and $\phi: A \to B$ a ring homomorphism. Then every $B$-module $N$ is also an $A$-module with the action given as $a\cdot n = \phi(a)n$. This is called restriction of scalars.
 \begin{definition}
     Let $M$ be an $A$-module. Then \textit{extension of base} provides a way to obtain a $B$-module from $M$ in a natural manner, given by $M_B = B \otimes_A M$. Its action is given by $b\cdot(b' \otimes m) = bb' \otimes m$.
 \end{definition}
+
+\begin{proposition}[Universal property of extension of base]
+    Let $M$ be an $A$-module and $\eta_M: M \to M_B$ given by $m \mapsto 1\otimes m$. For any $B$-module $N$ and $A$-linear map $f: M \to N$, there exists a unique $B$-linear map $\tilde f: M_B \to N$ such that $\tilde f \circ \eta_M = f$.
+    \begin{center}
+        \begin{tikzcd}
+            M \arrow[r, "f"] \arrow[d, "\eta_M"'] & N \\
+            M_B \arrow[ur, dashed, "\exists!\tilde f"'] &
+        \end{tikzcd}
+    \end{center}
+    In other words, $\Hom_B(M_B,N) \cong \Hom_A(M,N)$.
+\end{proposition}
+We omit the proof. Categorically, extension of base is left adjoint to restriction of scalars.
+
+\begin{proposition}
+    If $M$ is a free $A$-module with basis $\{e_i\}_{i\in I}$, then $M_B$ is a free $B$-module with basis $\{1\otimes e_i\}_{i\in I}$.
+\end{proposition}
+\begin{proof}
+    It is evident that $1\otimes e_i$ span $M_B$ over $B$. For linear independence, consider the $A$-bilinear map
+    \[
+        B\times M \to \bigoplus_{i\in I}B,\qquad
+        \left(b,\sum_{i\in I}a_i e_i\right) \mapsto (b\phi(a_i))_{i\in I}.
+    \]
+    This induces a map $B\otimes_A M \to \bigoplus_{i\in I}B$, which is $B$-linear and sends $1\otimes e_i$ to the $i$-th standard basis element. Hence $1\otimes e_i$ are linearly independent over $B$.
+\end{proof}
+
+Some basic examples of extension of base are
+\begin{enumerate}
+    \item $(A/I)\otimes_A M \cong M/IM$ for an ideal $I$ of $A$.
+    \item $(S^{-1}A)\otimes_A M \cong S^{-1}M$ for a multiplicative subset $S$ of $A$.
+    \item For a field extension $K/k$ and a vector space $V$ over $k$, $K\otimes_k V$ is a vector space over $K$. By the preceding proposition,
+    \[
+        \dim_K(K\otimes_k V) = \dim_k V,\qquad
+        \dim_k(K\otimes_k V) = [K:k]\dim_k V.
+    \]
+\end{enumerate}
+We omit the proofs of the first two isomorphisms.
+
+\begin{proposition}[Transitivity]
+    For ring homomorphisms $A \xrightarrow{\phi} B \xrightarrow{\psi} C$ and an $A$-module $M$,
+    \[
+        C\otimes_B(B\otimes_A M) \cong C\otimes_A M
+    \]
+    as $C$-modules, where the $A$-module structure of $C$ is given by $\psi\circ\phi$. The isomorphism is given by $c\otimes(b\otimes m) \mapsto c\psi(b)\otimes m$.
+\end{proposition}
+
+\begin{proposition}[Compatibility with tensor products]
+    Let $M,N$ be $A$-modules and $\phi: A\to B$ a ring homomorphism. Then
+    \[
+        (B\otimes_A M)\otimes_B(B\otimes_A N)
+        \cong B\otimes_A(M\otimes_A N)
+    \]
+    as $B$-modules.
+\end{proposition}
+We omit the proofs of the two preceding propositions.
+
+Let $B,C$ be possibly noncommutative associative unital $A$-algebras, that is, rings with homomorphisms from $A$ to their centers. If $f:A\to B$ is such a homomorphism, the $A$-module action $a\cdot b=f(a)b$ satisfies $(a\cdot b)b'=b(a\cdot b')=a\cdot(bb')$.
+
+\begin{proposition}[Tensor product of algebras]
+    $B\otimes_A C$ with multiplication given by
+    \[
+        (b\otimes c)(b'\otimes c') = bb'\otimes cc'
+    \]
+    is an associative unital $A$-algebra with identity $1_B\otimes 1_C$. We omit the proof.
+\end{proposition}
+
+\begin{proposition}
+    Let $M$ be a $B$-module and $N$ a $C$-module. Then $M\otimes_A N$ is a $B\otimes_A C$-module via $(b\otimes c)(m\otimes n)=bm\otimes cn$.
+\end{proposition}
+\begin{proof}
+    First, for fixed $(b,c)$ the map $(m,n)\mapsto bm\otimes cn$ is $A$-bilinear, hence induces an $A$-linear map $M\otimes_A N\to M\otimes_A N$. Then the map sending $(b,c)$ to this endomorphism is again $A$-bilinear, so it induces a map $B\otimes_A C\to \End_A(M\otimes_A N)$. Thus the action is well defined. It gives a module structure because
+    \[
+        (b\otimes c)((b'\otimes c')(m\otimes n))
+        = bb'm\otimes cc'n
+        = ((b\otimes c)(b'\otimes c'))(m\otimes n),
+    \]
+    and $1_B\otimes 1_C$ acts as the identity.
+\end{proof}
+
+\begin{definition}
+    Let $M$ be an $A$-module. Denote $T_A^0(M)=A$ and
+    \[
+        T_A^r(M)=\underbrace{M\otimes_A \cdots \otimes_A M}_{r}\quad (r\geq 1).
+    \]
+    The \textit{tensor algebra} of $M$ over $A$ is defined as
+    \[
+        T_A(M)=\bigoplus_{r\geq 0}T_A^r(M).
+    \]
+    Its multiplication is given by
+    \begin{align*}
+        &(m_1\otimes\cdots\otimes m_p)(n_1\otimes\cdots\otimes n_q)\\
+        &\qquad = m_1\otimes\cdots\otimes m_p\otimes n_1\otimes\cdots\otimes n_q
+    \end{align*}
+    and extended by distributivity, with $T_A^0(M)$ acting by scalar multiplication.
+\end{definition}
+The tensor algebra is an associative unital $A$-algebra with unit $1_A$. Since $T_A^p(M)T_A^q(M)\subseteq T_A^{p+q}(M)$, it is a graded algebra.
+
+\begin{proposition}[Universal property of tensor algebras]
+    Let $C$ be an associative unital $A$-algebra. Every $A$-linear map $f:M\to C$ extends uniquely to an $A$-algebra homomorphism $\tilde f:T_A(M)\to C$, given by
+    \[
+        \tilde f(m_1\otimes\cdots\otimes m_p)=f(m_1)\cdots f(m_p).
+    \]
+    We omit the proof.
+\end{proposition}
+
+\begin{definition}
+    The \textit{symmetric algebra} of an $A$-module $M$ over $A$ is
+    \[
+        S_A(M)=T_A(M)/\langle m\otimes n-n\otimes m \mid m,n\in M\rangle,
+    \]
+    where the denominator is the two-sided ideal generated by these elements. This is a commutative graded $A$-algebra, $S_A(M)=\bigoplus_{r\geq 0}S_A^r(M)$, where $S_A^r(M)$ is the image of $T_A^r(M)$ in the quotient.
+\end{definition}
+
+\begin{proposition}[Universal properties of symmetric algebras]
+    \begin{enumerate}
+        \item For an $A$-module $N$, there is a one-to-one correspondence between $A$-linear maps $S_A^r(M)\to N$ and symmetric $A$-multilinear maps $M^r\to N$ ($r\geq 1$).
+        \item For a commutative unital $A$-algebra $C$, every $A$-linear map $f:M\to C$ extends uniquely to an $A$-algebra homomorphism $\tilde f:S_A(M)\to C$.
+    \end{enumerate}
+    We omit the proofs.
+\end{proposition}
+
+\begin{definition}
+    The \textit{exterior algebra} of an $A$-module $M$ over $A$ is
+    \[
+        \Lambda_A(M)=T_A(M)/\langle x\otimes x \mid x\in M\rangle,
+    \]
+    where the denominator is the two-sided ideal generated by these elements. We write $\Lambda_A(M)=\bigoplus_{r\geq 0}\Lambda_A^r(M)$, where $\Lambda_A^r(M)$ is the image of $T_A^r(M)$ in the quotient.
+\end{definition}
+We denote the multiplication in the exterior algebra by $\wedge$. Since $(x+y)\wedge(x+y)=0$, we have $x\wedge y=-y\wedge x$.
+
+\begin{proposition}[Universal properties of exterior algebras]
+    \begin{enumerate}
+        \item For an $A$-module $N$ and $r\geq 1$,
+        \[
+            \Hom_A(\Lambda_A^r(M),N)\cong \operatorname{Alt}_A^r(M,N),
+        \]
+        where $\operatorname{Alt}_A^r(M,N)$ denotes the $A$-multilinear maps $M^r\to N$ that vanish whenever two arguments coincide.
+        \item Let $B$ be an associative unital $A$-algebra. For every $A$-linear map $f:M\to B$ such that $f(x)^2=0$ for every $x\in M$, there exists a unique $A$-algebra homomorphism $\tilde f:\Lambda_A(M)\to B$ such that $\tilde f|_M=f$.
+    \end{enumerate}
+    We omit the proofs.
+\end{proposition}
+An alternating multilinear map satisfies $f(x_{\sigma(1)},\cdots,x_{\sigma(r)})=\operatorname{sgn}(\sigma)f(x_1,\cdots,x_r)$. The converse holds if $2$ is a unit in $A$, but not necessarily over an arbitrary ring.
 
 \section{Algebraic Equations}
 \subsection{Integral Ring Extensions}

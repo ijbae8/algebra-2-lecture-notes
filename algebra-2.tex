@@ -1549,4 +1549,107 @@ For example, take $\Frakp = (Y^2-X^3) \subset k[X, Y]$, $k[X, Y]/(Y^2-X^3) \cong
     The Zariski topology is well defined, thas is, $Z(\Fraka\Frakb) = Z(\Fraka) \cup Z(\Frakb)$ and $Z(\sum \Fraka_i) = \cap Z(\Fraka_i)$. Also, $Z(\Fraka) \subset Z(\Frakb)$ if and only if $\sqrt{\Frakb} \subset \sqrt{\Fraka}$.s
 \end{proposition}
 
+\begin{definition}
+    A nonempty closed set $C \subset \Spec A$ is called \textit{irreducible} if it cannot be expressed as $C = C_1 \cup C_2$ for proper closed subsets $C_1, C_2$ of $C$.
+\end{definition}
+
+When $A$ is Noetherian, every nonempty closed subset $C$ of $\Spec A$ is a finite union $C = C_1 \cup \cdots \cup C_r$ of irreducible closed subsets, and this presentation is unique up to permutation if $C_i \not\subseteq C_j$ for $i \neq j$. We do not prove this here.
+
+\begin{proposition}\label{prop:radical-primes}
+    Let $\Fraka$ be an ideal of $A$. Then
+    \[
+        \sqrt{\Fraka} = \bigcap_{\Fraka \subseteq \Frakp,\, \Frakp \in \Spec A} \Frakp,
+    \]
+    where $\sqrt{\Fraka} = \{f \in A \,|\, f^N \in \Fraka \text{ for some } N \geq 1\}$.
+\end{proposition}
+\begin{proof}
+    For $f \in \sqrt{\Fraka}$, $f^N \in \Fraka$ for some $N$, and if $\Frakp \supseteq \Fraka$ is prime, $f^N \in \Frakp$, hence $f \in \Frakp$.
+
+    Conversely, suppose $f \notin \sqrt{\Fraka}$, and consider $B = (A/\Fraka)[1/\bar f]$. Since $\bar f$ is not nilpotent, $B \neq 0$. Take a maximal ideal $\Frakm$ of $B$ and consider the composition
+    \[
+        \varphi: A \to A/\Fraka \to B \to B/\Frakm.
+    \]
+    Since $B/\Frakm$ is a field, $\Frakp = \Ker \varphi$ is prime, and $\Fraka \subseteq \Frakp$. Moreover $\varphi(f) \neq 0$ because $\bar f$ is a unit in $B$. Thus $f \notin \Frakp$, showing $f$ is not in the intersection.
+\end{proof}
+
+\begin{proposition}
+    \begin{enumerate}
+        \item For $\Frakp \in \Spec A$, $\overline{\{\Frakp\}} = Z(\Frakp)$.
+        \item A nonempty closed subset of $\Spec A$ is irreducible if and only if it is $Z(\Frakp)$ for some prime ideal $\Frakp$.
+    \end{enumerate}
+\end{proposition}
+\begin{proof}
+    1 holds because any closed subset containing $\Frakp$ contains all primes including $\Frakp$.
+
+    For 2, suppose $Z(\Frakp) = C_1 \cup C_2$ for closed sets $C_1, C_2$. Then $\Frakp \in C_i$ for some $i$, and by 1, $Z(\Frakp) \subseteq C_i$, showing irreducibility. Conversely, suppose $Z(\Fraka)$ is nonempty and irreducible, and let $fg \in \sqrt{\Fraka}$. Then $Z(\Fraka) \subseteq Z(fg) = Z(f) \cup Z(g)$, hence $Z(\Fraka) \subseteq Z(f)$ or $Z(g)$, where $Z(f)$ denotes $Z((f))$. By Proposition \ref{prop:radical-primes}, $f \in \sqrt{\Fraka}$ or $g \in \sqrt{\Fraka}$. Thus $\sqrt{\Fraka}$ is prime, and $Z(\Fraka) = Z(\sqrt{\Fraka})$.
+\end{proof}
+
+\subsection{Dimension}
+
+\begin{definition}
+    Let $X$ be a nonempty topological space. The \textit{Krull dimension} of $X$ is defined as
+    \[
+        \dim X = \sup \{r \,|\, X_0 \subsetneq X_1 \subsetneq \cdots \subsetneq X_r \subseteq X\},
+    \]
+    where $X_i$ are nonempty irreducible closed subsets of $X$. For a ring $A$, define $\dim A = \dim \Spec A$ (for nonempty $\Spec A$).
+\end{definition}
+
+For example, $V(xy) = V(x) \cup V(y)$ in the affine plane has dimension 1. A chain of irreducible closed subsets is $V(y,x-a) \subsetneq V(y)$ for $a \in k$ (over an algebraically closed field $k$).
+
+\begin{proposition}[Algebraic description of dimension]
+    For a ring $A$ with nonempty $\Spec A$,
+    \[
+        \dim A = \sup \{r \,|\, \Frakp_0 \subsetneq \Frakp_1 \subsetneq \cdots \subsetneq \Frakp_r,\ \Frakp_i \in \Spec A\}.
+    \]
+    This follows from the preceding characterization of irreducible closed subsets of $\Spec A$.
+\end{proposition}
+
+For a field $k$, $\dim k = 0$. Every nonzero prime ideal of $k[X]$ is maximal, hence $\dim k[X] = 1$. More generally, $\dim k[X_1, \cdots, X_n] = n$, which follows from the following theorem.
+
+\begin{theorem}\label{thm:dimension-trdeg}
+    Let $A$ be a finitely generated $k$-algebra which is an integral domain. Then $\dim A = \trdeg_k(\Frac A)$.
+\end{theorem}
+
+For convenience we denote $\trdeg_k(\Frac A)$ by $\trdeg_k A$. We first prove the following lemma.
+
+\begin{lemma}
+    Let $B$ be a finitely generated $k$-domain, and $\Frakq$ a nonzero prime ideal of $B$. Then $\trdeg_k(B/\Frakq) < \trdeg_k B$.
+\end{lemma}
+\begin{proof}
+    Take a maximal algebraically independent set $\{\bar b_1, \cdots, \bar b_s\}$ of elements of $B/\Frakq$, so $\trdeg_k(B/\Frakq) = s$. Take $b_i \in B$ whose images are $\bar b_i$. We claim that $\{b_1, \cdots, b_s, a\}$ is algebraically independent for any nonzero $a \in \Frakq$. Suppose not, then there exists a nonzero polynomial relation
+    \[
+        P_m(b_i)a^m + P_{m+1}(b_i)a^{m+1} + \cdots + P_N(b_i)a^N = 0,
+    \]
+    where $P_j \in k[X_1, \cdots, X_s]$ and $P_m \neq 0$. Since $B$ is a domain and $a \neq 0$, divide by $a^m$ to obtain
+    \[
+        P_m(b_i) + P_{m+1}(b_i)a + \cdots + P_N(b_i)a^{N-m} = 0.
+    \]
+    Reducing modulo $\Frakq$ gives $P_m(\bar b_i) = 0$, contradicting algebraic independence of $\bar b_i$. Thus $\trdeg_k B \geq s+1$.
+\end{proof}
+
+\begin{corollary}
+    For a finitely generated $k$-domain $A$, if $\trdeg_k A = d$, then $\dim A \leq d$.
+\end{corollary}
+\begin{proof}
+    Consider a chain of primes $(0) = \Frakp_0 \subsetneq \Frakp_1 \subsetneq \cdots \subsetneq \Frakp_r$ of $A$. Each $A/\Frakp_i$ is a finitely generated $k$-domain, and $\Frakp_{i+1}/\Frakp_i$ is a nonzero prime of $A/\Frakp_i$. Thus by the lemma,
+    \[
+        d = \trdeg_k(A/\Frakp_0) > \trdeg_k(A/\Frakp_1) > \cdots > \trdeg_k(A/\Frakp_r) \geq 0.
+    \]
+    Hence $d \geq r$, and $\dim A \leq d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:dimension-trdeg}]
+    It suffices to show $\dim A \geq d$. By Noether normalization, take algebraically independent elements $t_1, \cdots, t_s \in A$ such that $A$ is a finite module over $B = k[t_1, \cdots, t_s]$. Then $\Frac A$ is a finite algebraic extension of $\Frac B$, and hence $s = \trdeg_k B = \trdeg_k A = d$.
+
+    Consider the following tower of primes of $B$:
+    \[
+        (0) = \Frakp_0 \subsetneq \underbrace{(t_1)}_{\Frakp_1}
+        \subsetneq \underbrace{(t_1,t_2)}_{\Frakp_2}
+        \subsetneq \cdots \subsetneq \underbrace{(t_1,\cdots,t_d)}_{\Frakp_d}.
+    \]
+    By the going up theorem, there exist primes $\Frakq_i$ of $A$ lying over $\Frakp_i$ such that $(0) = \Frakq_0 \subsetneq \Frakq_1 \subsetneq \cdots \subsetneq \Frakq_d$. Thus $\dim A \geq d$.
+\end{proof}
+
+More generally, for a finitely generated $k$-algebra $A$ and $\Frakp \in \Spec A$, we have $\dim Z(\Frakp) = \trdeg_k(\Frac(A/\Frakp))$.
+
 \end{document}

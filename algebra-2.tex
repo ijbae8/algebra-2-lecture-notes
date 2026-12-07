@@ -48,10 +48,13 @@
 \newcommand{\FrakM}{\mathfrak{M}}
 \newcommand{\Fraka}{\mathfrak{a}}
 \newcommand{\Frako}{\mathfrak{o}}
+\newcommand{\Frakb}{\mathfrak{b}}
 
 \newcommand{\bbZ}{\mathbb{Z}}
 \newcommand{\bbQ}{\mathbb{Q}}
 \newcommand{\bbN}{\mathbb{N}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbC}{\mathbb{C}}
 
 \DeclareMathOperator{\Ob}{Ob}
 \DeclareMathOperator{\Mor}{Mor}
@@ -61,6 +64,7 @@
 \DeclareMathOperator{\Nat}{Nat}
 \DeclareMathOperator{\ev}{ev}
 \DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Spec}{Spec}
 \newcommand{\tor}{tor}
 \newcommand{\dec}{\mathrm{dec}}
 \DeclareMathOperator{\Ker}{Ker}
@@ -1375,7 +1379,7 @@ There is a one-to-one correspondence between equivalence classes of places and v
     $\Rightarrow$ direction is shown in the same way as above. For $\Leftarrow$, the premise is, in other words, that every place of $L$ finite on $A$ is finite on $x$. Assuming $x \neq 0$, consider the two cases: $x^{-1}$ is a unit in $A[x^{-1}]$ or not. In the former, the inverse of $x^{-1}$ is written as $x = a_0 + a_1(x^{-1}) + \cdots a_{n-1}x^{-n+1}$, showing integrality of $x$. In case of the latter, consider maximal ideal of $A[x^{-1}]$, $\Frakm$ containing $x^{-1}$, and extend $A[x^{-1}] \to A[x^{-1}]/\Frakm$ to a place. In the corresponding valuation ring, $A$ is finite and $x^{-1}$ is nonunit, so $x$ is not finite, contradiction.
 \end{proof}
 
-\subsection{Transcendence Bases}
+\subsection{Transcendence, Noether Normalization}
 \begin{definition}
     Let $K$ be a field extension of $k$. Then $b_1, \cdots, b_n \in K$ are said to be \textit{algebraically independent} over $k$ if the map $k[x_1, \cdots, x_n] \to K$ given by $x_i \mapsto b_i$ is injective. This is equivalent to the distinct monomials of $b_1, \cdots b_n$ being linearly independent over $k$. An infinite set is said to be \textit{algebraically independent} if every finite subset of it is. A \textit{transcendence basis} is a maximal algebraically independent set. 
 \end{definition}
@@ -1405,7 +1409,6 @@ Now we prove that any two transcendence bases have the same cardinality, as in t
     Let $k \subset E \subset K$ be a field extension. If $B$ is a transcendence basis of $E$ over $k$ and $C$ is a transcendence basis of $K$ over $E$, then $B \cup C$ is a transcendence basis of $K$ over $k$, and therefore $\trdeg_k K = \trdeg_k E + \trdeg_E K$. The proof is again not so hard, we omit it.
 \end{theorem}
 
-\subsection{Linear Disjointness}
 \begin{definition}
     Let $K, L$ be extension fields of $k$ in a field $M$. $K$ and $L$ are \textit{linearly disjoint} if any $k$-linearly independent subset of $K$ remains linearly independent over $L$.
 \end{definition}
@@ -1444,6 +1447,8 @@ Before proving the theorem, consider $R=k[x,y]/(xy-1)\cong k[x,x^{-1}]$. This is
 
 We return to the example of $R = k[x_1, x_2]$ with relation $f=x_1x_2-1 = 0$. Take $d = 2$ and $y_2 = x_2 - x_1^2$, and we obtain that $x_1^3 + x_1y_2 - 1 = 0$. Thus $R$ is finite over $k[x_2-x_1^2]$.
 
+\subsection{Hilbert’s Nullstellensatz}
+
 \begin{theorem}[Homomorphism form of Hilbert's Nullstellensatz]
     Suppose $R = k[x_1, \cdots x_n]$ is a finitely generated $k$-algebra, and $L$ an algebraically closed field. Given field embedding $\varphi: k\hookrightarrow L$, there exists an extension $\Phi: R \to L$.
 \end{theorem}
@@ -1452,5 +1457,96 @@ We return to the example of $R = k[x_1, x_2]$ with relation $f=x_1x_2-1 = 0$. Ta
     
     Let $h^\varphi$ be the polynomial obtained by applying $\varphi$ to its coefficients. Because $L$ is algebraically closed, it is infinite and there exists some $(c_1, \cdots c_r) \in L^r$ such that it is not a root of $h^\varphi$. Consider the evaluation $A \to L$ given by $t_i \mapsto c_i$. Because $K$ is integral over $A$, it extends to $R \to K=R/\Frakm \to L$.
 \end{proof}
+
+\begin{corollary}[Zariski's Lemma]
+    If $R$ is a finitely generated $k$-algebra and is a field, then $R$ is a finite algebraic extension of $k$.
+\end{corollary}
+\begin{proof}
+    This follows almost immediately from the theorem. Embedding $k \to \bar k$ for algebraic closure $\bar k$ extends to  $R \to \bar k$, which must be injective. Thus $R$ is algebraic over $k$ and finite since it is finitely generated.
+\end{proof}
+
+\begin{corollary}
+    Let $R = k[x_1, \cdots x_n]$ be an integral domain and $y_1, \cdots y_m \in R$ nonzero. Then there exists a $k$-homomorphism $\psi: R \to \bar k$ such that $\psi(y_i) \neq 0$.
+\end{corollary}
+\begin{proof}
+    The idea is to adjoin the inverses of $y_i$, i.e., construct $\tilde{R} = R[y_1^{-1}, \cdots y_m^{-1}] \subset \Frac(R)$. Apply the theorem to this extension.
+\end{proof}
+
+\begin{theorem}[Weak Nullstellensatz]
+    Let $k[x_1, \cdots x_n]$ be a polynomial ring, and $I \subset k[X]$ a proper ideal. Then $I$ has a common zero, that is, there exists a $a \in (\bar k)^n$ such that $f(a) = 0$ for every $f \in I$.
+\end{theorem}
+\begin{proof}
+    $k[x_1, \cdots, x_n]/I$ is a finitely generated $k$-algebra, so it extends $k \hookrightarrow \bar k$ to $k[x_1, \cdots, x_n] \to \bar k$ by the homomorphism form of Hilbert's Nullstellensatz. Then $(f(x_1), \cdots f(x_n))$ is a common zero.
+\end{proof}
+
+\begin{definition}
+    An \textit{algebraic set} for a set of polynomials $S \subset k[X]$, is defined as $V_{\bar k}(S) = \{a \in (\bar k)^n \,|\, f(a) = 0 \text{ for } \forall f \in S\}$. A \textit{associated ideal, or vanishing ideal} for a subsest $T \subset \bar k^n$ is defined as $I_k(T) = \{f \in k[X] \,|\, f(a) = 0\text{ for }\forall a \in T\}$. The \textit{radical} of ideal $I$, is defined as $\sqrt{I} = \{f\in k[X] \,|\, f^N \in I \text{ for some }N \geq 1\}$.
+\end{definition}
+
+\begin{theorem}[Strong Nullstellensatz]
+    Let $I \subset k[X]$ be an ideal. If $f \in k[X]$ vanishes at every common zero of $I$ in $\bar k^n$, $f^N \in I$ for some $N \geq 1$. In other words, $I_k(V_{\bar k}(I)) = \sqrt{I}$.
+\end{theorem}
+\begin{proof}
+    The inclusion $\sqrt{I} \subset I_k(V_{\bar k}(I))$ is evident. Now suppose $f \in I_k(V_{\bar k}(I))$. We demonstrate a clever technique named the Rabinowitsch trick. Think of adjoining another indeterminate to obtain $k[X, Y]$, and its ideal $J = (I, 1-fY)$. If $J$ has a common zero $(a, b)$, then $a \in V_{\bar k}(I)$, and $1=f(a)b=0$ is contradictory, hence $J$ has no common zeros. By the weak Nullstellensatz $J=1$, and there exists some $g_i(X, Y)$ such that $1 = g_0(1-fY)+\sum g_i h_i$ for $h_i \in I$. Evaluate $Y = 1/f$, then $1 = \sum g_i(X, 1/f)h_i(X)$. Multiply both sides with $f^N$ for some $N \geq 1$ large enough that the right hand side lies in $k[X]$, then $f^N \in I$.
+\end{proof}
+
+For example, take $J = \langle(x^2+1)^2\rangle \in \bbR[X]$. Its corresponding algebraic set in $\bbC$, $V_\bbC(J) = \{\pm i\}$, and $I(\{\pm i\}) = \langle x^2+1\rangle$, which equals $\sqrt{J}$.
+
+\subsection{Algebraic Sets, Spec of a Ring}
+
+\begin{theorem}
+    Let $I, J$ be ideals of $k[X]$. Then $V(I) \cap V(J) = V(I+J)$, $V(I) \cup V(J) = V(IJ)$. The proof is trivial.
+\end{theorem}
+
+\begin{definition}
+    These operation induce the \textit{Zariski topology} on $\bar k^n$, where the algebraic sets consist the closed sets.
+\end{definition}
+
+\begin{definition}
+    An algebraic set $V$ is called \textit{reducible} if $V = V_1 \cup V_2$ for some algebraic sets $V_1, V_2 \subsetneq V$.
+\end{definition}
+Take, for example, $I = (XY)$ in $\bbR[X, Y]$. Its algebraic set is equal to $\{(X, Y)\,|\,X=0\} \cup \{(X,Y)\,|\,Y=0\} = V((X))\cup V((Y))$, so is reducible.
+
+\begin{theorem}
+    Let $V$ be an algebraic set. Then
+    \begin{enumerate}
+        \item $V$ is a finite union of irreducible algebraic sets.
+        \item $V = V_1 \cup \cdots \cup V_r$ where $V_i$ are irreducible, and $V_i$ are pairwise incomparable, then the presentation is unique.
+        \item If $W, V_1, \cdots V_r$ are irreducible algebraic sets and $W \subset V_1 \cup \cdots \cup V_r$, then $W \subset V_i$ for some $V_i$.
+    \end{enumerate}
+\end{theorem}
+\begin{proof}
+    1 is trivial; assume the contrary and select the minimal algebraic set that is not a finite union of irreducible algebraic sets. 3 holds because $W = (W \cap V_1) \cup \cdots \cup (W \cap V_r)$, then $W = W\cup V_i$ for some $i$ due to irreducibility. 2 follows.
+\end{proof}
+
+\begin{theorem}
+    An algebraic set is irreducible if and only if its associated ideal is prime.
+\end{theorem}
+\begin{proof}
+    Suppose algebraic set $V$ is irreducible, and $\Frakp$ its associated ideal. If $f, g \notin \Frakp$ and $fg \in \Frakp$, then define $\Fraka = (\Frakp, f)$ and $\Frakb=(\Frakp, g)$. It is evident that $V(\Fraka), V(\Frakb)$ are proper subsets of $V$, and their union form $V$, contradiction.
+
+    Suppose is reducible with $V = V_1 \cup V_2$. Choose $f \in I(V_1) \setminus I(V_2)$ and $g \in I(V_2) \setminus I(V_1)$. Then $fg \in \Frakp$ while $f, g \notin \Frakp$, $\Frakp$ is not prime.
+\end{proof}
+
+\begin{corollary}[Elimination]
+    Suppose $k$ is algebraically closed, and ideal $\Fraka \in k[W, X]$ where $W$ and $X$ may denote multiple variables each. When $\pi$ is the function forgetting the $X$ part, $\overline{\pi(V_k(\Fraka))} = V_k(\Fraka \cap k[W])$.
+\end{corollary}
+\begin{proof}
+    Let $S = \pi(V(\Fraka))$, then $\overline{\pi(V_k(\Fraka))} = I(S)$. If $g(W) \in I(S)$, then evidently $g \in I(V(\Fraka)) \cap k[W] = \sqrt{\Fraka} \cap k[W] = \sqrt{\Fraka \cap k[W]}$. It remains to show that $V(\sqrt{a \cap k[W]}) = V(a \cap k[W])$ which is self-evident.
+\end{proof}
+
+\begin{definition}
+    Let $\Frakp \in k[X]$ be prime, and let $\xi_i$ be the image of $x_i$ in $k[x]/\Frakp = k[\xi_1, \cdots \xi_n]$. Then we call $(\xi_i) \in (\Frac(k[\xi]))^n$ the \textit{generic point} of $V(\Frakp)$ over $k$.
+\end{definition}
+
+For example, take $\Frakp = (Y^2-X^3) \subset k[X, Y]$, $k[X, Y]/(Y^2-X^3) \cong k[t^2, t^3]$, and $(t^2, t^3)$ is the generic point of $Y^2-X^3$.
+
+\begin{definition}
+    Let $A$ be a commutative ring with unity. The \textit{spectrum (or spec) of $A$}, denoted by $\Spec(A)$ is the set consisting of all prime ideals of $A$. For ideal $\Fraka \in A$, denote $Z(\Fraka) = \{\Frakp \in \Spec(A) \,|\, \Fraka \subset \Frakp\}$. The \textit{Zariski topology} on $\Spec A$ is given by defining the closed sets of $\Spec A$ as $Z(\Fraka)$ for some $\Fraka \subset A$.
+\end{definition}
+
+\begin{proposition}
+    The Zariski topology is well defined, thas is, $Z(\Fraka\Frakb) = Z(\Fraka) \cup Z(\Frakb)$ and $Z(\sum \Fraka_i) = \cap Z(\Fraka_i)$. Also, $Z(\Fraka) \subset Z(\Frakb)$ if and only if $\sqrt{\Frakb} \subset \sqrt{\Fraka}$.s
+\end{proposition}
 
 \end{document}
